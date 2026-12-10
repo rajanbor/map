@@ -41,7 +41,7 @@ flowchart TD
 | Requirement | Selected pattern | Rejected | Why |
 |-------------|------------------|----------|-----|
 | Answer from current docs | **RAG** | Fine-tuning | Docs change; retrieval stays fresh and can cite |
-| Precise, citable retrieval | [**Chunking**](../../patterns/retrieval/chunking/) | Whole-doc embedding | Granular, source-linked answers |
+| Precise, citable retrieval | [**Chunking**](../../../.map/patterns/retrieval/chunking/) | Whole-doc embedding | Granular, source-linked answers |
 | Trust | **Citation Grounding** | Ungrounded generation | Every claim points to a source |
 | Untrusted doc content | **Prompt Injection Defense** | Trusting content | Documents must not carry instructions |
 | Latency & cost | **Semantic Cache**, **Streaming**, **Model Routing** | One big model per call | Cheap/fast for the common case |
@@ -58,7 +58,7 @@ flowchart TD
 
 ## Future CLI direction
 
-As the [MAP CLI](https://github.com/rajanbor/map/tree/main/tooling) grows, an agent could pull structured pattern context directly:
+As the [MAP CLI](https://github.com/rajanbor/map/tree/main/packages/cli) grows, an agent could pull structured pattern context directly:
 
 ```bash
 map show retrieval/chunking         # what the pattern is and when to use it

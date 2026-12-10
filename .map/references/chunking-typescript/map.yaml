@@ -1,0 +1,13 @@
+type: reference
+name: Chunking in TypeScript
+description: The TypeScript port of the chunking reference, with tests and no dependencies.
+version: 1.0.0
+author:
+  type: name
+  name: Missing AI Patterns
+license: MIT
+categories: [ai/retrieval]
+tags: [typescript, rag]
+related: [pattern/retrieval/chunking]
+created: 2026-07-12
+updated: 2026-12-09

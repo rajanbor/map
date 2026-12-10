@@ -31,6 +31,10 @@ with `_` or `.` are skipped.
 - **local** sources are read directly. Their revision is a content digest, so they
   cannot be re-fetched later; `map skills install` only verifies them.
 
+Skills from the MAP registry are stored in `.map/skills/` by `map add`. That directory is
+available as the source `workspace`, so you can put such a skill into your agents'
+directories with `map skills add <name> --source workspace`.
+
 ## Commands
 
 | Command | What it does |

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "map.verification-record",
+  "ref": "skill/example",
+  "version": "1.0.0",
+  "integrity": "sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "policyVersion": "1",
+  "checks": [
+    {
+      "id": "schema",
+      "title": "Resource schema",
+      "status": "pass",
+      "method": "automated"
+    },
+    {
+      "id": "security-review",
+      "title": "Security review",
+      "status": "pass",
+      "method": "human",
+      "detail": "Read every file."
+    }
+  ],
+  "decision": "approved",
+  "reviewedAt": "2026-01-05T12:00:00.000Z",
+  "reviewer": "example-reviewer",
+  "registry": "https://registry.example",
+  "keyId": "ed25519:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}

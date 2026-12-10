@@ -12,7 +12,7 @@ hundreds of patterns.
 
 ## Structure
 
-- Keep every H2 section from the [pattern template](../patterns/_template/PATTERN_TEMPLATE.md), in order.
+- Keep every H2 section from the [pattern template](../templates/PATTERN_TEMPLATE.md), in order.
 - One pattern per folder; the article lives in `README.md`.
 - Short paragraphs (2–4 sentences). Bullets for lists of conditions or trade-offs.
 
@@ -42,7 +42,7 @@ flowchart LR
 - Prefer standard library / pseudocode. If a library is essential, keep it to one and
   say why.
 - Code must run (or be clearly labeled pseudocode). Fuller runnable code goes in
-  [`reference/`](../reference/).
+  [`reference/`](../../.map/references/).
 - Include comments that explain the *why*.
 
 ## Links

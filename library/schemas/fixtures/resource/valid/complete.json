@@ -1,0 +1,42 @@
+{
+  "specVersion": 1,
+  "type": "workflow",
+  "id": "release-checklist",
+  "name": "Release checklist",
+  "description": "Steps to release a package with a verified build.",
+  "version": "1.0.0",
+  "author": {
+    "type": "github",
+    "name": "example",
+    "url": "https://github.com/example"
+  },
+  "license": "MIT",
+  "categories": [
+    "automation/ci-cd"
+  ],
+  "tags": [
+    "release",
+    "ci"
+  ],
+  "aliases": [
+    "Ship list"
+  ],
+  "dependencies": [
+    "knowledge/ai-engineering-glossary@^1.0.0"
+  ],
+  "compatibility": "Any CI system",
+  "source": "https://github.com/example/release-checklist",
+  "related": [
+    "pattern/evaluation/llm-as-judge"
+  ],
+  "created": "2026-01-05",
+  "updated": "2026-02-01",
+  "lifecycle": {
+    "status": "active"
+  },
+  "entrypoint": "README.md",
+  "spec": {
+    "steps": 4
+  },
+  "x-team": "platform"
+}

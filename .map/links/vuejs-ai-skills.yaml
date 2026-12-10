@@ -1,0 +1,5 @@
+repository: https://github.com/vuejs-ai/skills
+skills:
+  - path: skills/vue-best-practices
+    category: engineering/frontend
+    tags: [vue]

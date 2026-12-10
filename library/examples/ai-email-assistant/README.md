@@ -39,11 +39,11 @@ damages the relationship. Speed can't come at the cost of correctness or control
 
 ## Selected MAP patterns
 
-- **Human-in-the-Loop Approval** — see [Agents](../../patterns/agents/).
-- **Confirmation-Gated Tools**, **Tool Result Validation** — see [Tool Calling](../../patterns/tool-calling/).
-- **RAG / grounding**, **Metadata Filtering** — see [Retrieval](../../patterns/retrieval/).
-- **Structured Prompting** — see [Context Management](../../patterns/context/).
-- **PII Redaction** in logs — see [Security](../../patterns/security/).
+- **Human-in-the-Loop Approval** — see [Agents](../../../.map/patterns/agents/).
+- **Confirmation-Gated Tools**, **Tool Result Validation** — see [Tool Calling](../../../.map/patterns/tool-calling/).
+- **RAG / grounding**, **Metadata Filtering** — see [Retrieval](../../../.map/patterns/retrieval/).
+- **Structured Prompting** — see [Context Management](../../../.map/patterns/context/).
+- **PII Redaction** in logs — see [Security](../../../.map/patterns/security/).
 
 ## Why these patterns
 
@@ -78,4 +78,4 @@ flowchart LR
 
 - Human approval adds a step — that's the intended cost for an irreversible external action.
 - Over time you may auto-approve *low-risk* templates; keep high-stakes emails gated. Decide
-  with data from your [Evaluation](../../patterns/evaluation/) of draft quality.
+  with data from your [Evaluation](../../../.map/patterns/evaluation/) of draft quality.

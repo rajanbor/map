@@ -14,6 +14,11 @@ published with a guide, examples, invalid fixtures, and an offline CI check.
 | Project profile (`map detect --json`) | [`project-profile.schema.json`](../../schemas/project-profile.schema.json) | [Project profile v1](project-profile.md) |
 | Configuration plan (`map plan --json`) | [`plan.schema.json`](../../schemas/plan.schema.json) | [Plan v1](plan.md) |
 | `.map/skills.lock.json` | [`skills-lock.schema.json`](../../schemas/skills-lock.schema.json) | [Skills lockfile v1](skills-lock.md) |
+| Resource manifest (`map.yaml`, frontmatter) | [`resource.schema.json`](../../schemas/resource.schema.json) | [Resource manifest v1](resource.md) |
+| `.map/taxonomy.yaml` | [`taxonomy.schema.json`](../../schemas/taxonomy.schema.json) | [Taxonomy v1](taxonomy.md) |
+| `.map/links/*.yaml` | [`link.schema.json`](../../schemas/link.schema.json) | [Link file v1](link.md) |
+| Verification record | [`verification-record.schema.json`](../../schemas/verification-record.schema.json) | [Verification record v1](verification-record.md) |
+| `.map/map.lock` | [`map-lock.schema.json`](../../schemas/map-lock.schema.json) | [Resource lockfile v1](map-lock.md) |
 
 Schemas use JSON Schema draft 2020-12. Stable fields are strict; experiments use an
 `x-` prefix. A schema change that alters accepted meaning requires compatibility and

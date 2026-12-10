@@ -1,0 +1,6 @@
+repository: https://github.com/google-gemini/gemini-skills
+skills:
+  - path: skills/gemini-api-dev
+    name: Gemini API
+    category: ai/models
+    tags: [gemini, api]

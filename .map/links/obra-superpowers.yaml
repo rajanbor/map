@@ -1,0 +1,8 @@
+repository: https://github.com/obra/superpowers
+skills:
+  - path: skills/systematic-debugging
+    category: engineering/testing
+    tags: [debugging]
+  - path: skills/test-driven-development
+    category: engineering/testing
+    tags: [tdd]

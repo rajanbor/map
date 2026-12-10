@@ -1,0 +1,5 @@
+repository: https://github.com/coreyhaines31/marketingskills
+skills:
+  - path: skills/copywriting
+    category: business
+    tags: [marketing, copy]

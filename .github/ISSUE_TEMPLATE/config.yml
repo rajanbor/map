@@ -4,7 +4,7 @@ contact_links:
     url: https://github.com/rajanbor/map/discussions
     about: Ask questions, propose directions, or discuss trade-offs. Not sure if something is a pattern? Start here.
   - name: 📓 Contribution Guide
-    url: https://github.com/rajanbor/map/blob/main/library/CONTRIBUTING.md
+    url: https://github.com/rajanbor/map/blob/main/CONTRIBUTING.md
     about: Read the Issue → Branch → Commits → PR workflow before opening a PR.
   - name: 🔒 Report a security concern
     url: https://github.com/rajanbor/map/security/advisories/new

@@ -1,0 +1,9 @@
+repository: https://github.com/getsentry/skills
+skills:
+  - path: skills/gha-security-review
+    name: GitHub Actions Security Review
+    category: security/secure-development
+    tags: [github, actions]
+  - path: skills/skill-scanner
+    category: ai/security
+    tags: [skills, audit]

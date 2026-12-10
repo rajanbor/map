@@ -1,0 +1,5 @@
+repository: https://github.com/hashicorp/agent-skills
+skills:
+  - path: plugins/terraform/skills/terraform-style-guide
+    category: infrastructure/cloud
+    tags: [terraform, iac]

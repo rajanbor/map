@@ -1,0 +1,37 @@
+{
+  "sections": [
+    { "title": "Getting started", "pages": [
+      { "slug": "", "icon": "book", "title": "Introduction", "file": "docs/README.md" },
+      { "slug": "getting-started", "icon": "send", "title": "Install and first project", "file": "docs/getting-started.md" }
+    ] },
+    { "title": "MAP", "pages": [
+      { "slug": "map-directory", "icon": "pattern", "title": "The .map directory", "file": "docs/map-directory.md" },
+      { "slug": "resources", "icon": "specification", "title": "Resource format", "file": "docs/resources.md" },
+      { "slug": "taxonomy", "icon": "evaluation", "title": "Categories", "file": "library/docs/schemas/taxonomy.md" }
+    ] },
+    { "title": "CLI", "pages": [
+      { "slug": "cli", "icon": "reference", "title": "Commands", "file": "docs/cli.md" },
+      { "slug": "skills", "icon": "skill", "title": "Agent Skills", "file": "docs/skills.md" }
+    ] },
+    { "title": "Registry", "pages": [
+      { "slug": "registry/search", "icon": "search", "title": "Search and ranking", "file": "docs/registry/search.md" },
+      { "slug": "registry/publishing", "icon": "send", "title": "Publishing", "file": "docs/registry/publishing.md" },
+      { "slug": "registry/api", "icon": "workflow", "title": "API", "file": "docs/registry/api.md" },
+      { "slug": "registry/hosting", "icon": "home", "title": "Running the website", "file": "docs/registry/hosting.md" }
+    ] },
+    { "title": "Trust and security", "pages": [
+      { "slug": "trust/verification", "icon": "verified", "title": "Verification", "file": "docs/trust/verification.md" },
+      { "slug": "trust/security-model", "icon": "policy", "title": "Security model", "file": "docs/trust/security-model.md" },
+      { "slug": "trust/reporting", "icon": "alert", "title": "Reporting a vulnerability", "file": "SECURITY.md" }
+    ] },
+    { "title": "Integrations", "pages": [
+      { "slug": "integrations/agents", "icon": "tool", "title": "Coding agents", "file": "docs/agents.md" },
+      { "slug": "integrations/mcp", "icon": "workflow", "title": "MCP server", "file": "docs/integrations/mcp.md" }
+    ] },
+    { "title": "Contributing", "pages": [
+      { "slug": "contributing", "icon": "github", "title": "How to contribute", "file": "CONTRIBUTING.md" },
+      { "slug": "contributing/architecture", "icon": "pattern", "title": "Architecture", "file": "docs/architecture.md" },
+      { "slug": "contributing/roadmap", "icon": "clock", "title": "Limitations and roadmap", "file": "docs/roadmap.md" }
+    ] }
+  ]
+}

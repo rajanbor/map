@@ -12,8 +12,8 @@ An open, framework-agnostic knowledge base of AI Engineering patterns.
 [Patterns](patterns/) ·
 [Schemas](docs/schemas/) ·
 [Roadmap](ROADMAP.md) ·
-[Contributing](CONTRIBUTING.md) ·
-[Pattern Template](patterns/_template/PATTERN_TEMPLATE.md)
+[Contributing](../CONTRIBUTING.md) ·
+[Pattern Template](templates/PATTERN_TEMPLATE.md)
 
 ## What is MAP?
 
@@ -46,7 +46,7 @@ building.
 |-------|---------------------|----------------|
 | 1. Knowledge | What concepts and vocabulary do I need? | [`docs/`](docs/) |
 | 2. Patterns | Which architecture should I choose, and why? | [`patterns/`](patterns/) |
-| 3. Reference | How do I actually build it? | [`reference/`](reference/), [`examples/`](examples/) |
+| 3. Reference | How do I actually build it? | [`reference/`](../.map/references/), [`examples/`](examples/) |
 
 Every pattern connects the layers. It explains the concept, helps you decide, and
 points to a small reference implementation.
@@ -114,7 +114,7 @@ map/
 ```
 
 The **MAP CLI** lives in this repository under
-[`tooling/`](../tooling/). It consumes the
+[`packages/`](../packages/). It consumes the
 **registry** — the machine-readable catalog this repository publishes with every release
 (see the [registry spec](docs/specs/registry.md)).
 
@@ -122,19 +122,19 @@ The **MAP CLI** lives in this repository under
 
 | Category | Focus | Directory |
 |----------|-------|-----------|
-| Retrieval | Getting the right context into the model | [`patterns/retrieval`](patterns/retrieval/) |
-| Memory | Keeping and recalling state across turns and sessions | [`patterns/memory`](patterns/memory/) |
-| Agents | Planning, acting, reflecting, coordinating | [`patterns/agents`](patterns/agents/) |
-| Security | Defending against injection, leakage, and abuse | [`patterns/security`](patterns/security/) |
-| Context Management | Budgeting and shaping the context window | [`patterns/context`](patterns/context/) |
-| Evaluation | Measuring quality, regressions, and hallucination | [`patterns/evaluation`](patterns/evaluation/) |
-| Performance | Latency, throughput, and cost | [`patterns/performance`](patterns/performance/) |
-| Routing | Sending each request to the right model or path | [`patterns/routing`](patterns/routing/) |
-| Tool Calling | Letting models act through tools safely | [`patterns/tool-calling`](patterns/tool-calling/) |
-| Observability | Tracing, logging, cost, and feedback | [`patterns/observability`](patterns/observability/) |
+| Retrieval | Getting the right context into the model | [`patterns/retrieval`](../.map/patterns/retrieval/) |
+| Memory | Keeping and recalling state across turns and sessions | [`patterns/memory`](../.map/patterns/memory/) |
+| Agents | Planning, acting, reflecting, coordinating | [`patterns/agents`](../.map/patterns/agents/) |
+| Security | Defending against injection, leakage, and abuse | [`patterns/security`](../.map/patterns/security/) |
+| Context Management | Budgeting and shaping the context window | [`patterns/context`](../.map/patterns/context/) |
+| Evaluation | Measuring quality, regressions, and hallucination | [`patterns/evaluation`](../.map/patterns/evaluation/) |
+| Performance | Latency, throughput, and cost | [`patterns/performance`](../.map/patterns/performance/) |
+| Routing | Sending each request to the right model or path | [`patterns/routing`](../.map/patterns/routing/) |
+| Tool Calling | Letting models act through tools safely | [`patterns/tool-calling`](../.map/patterns/tool-calling/) |
+| Observability | Tracing, logging, cost, and feedback | [`patterns/observability`](../.map/patterns/observability/) |
 
 The catalog is growing toward ~75 patterns. See the [Roadmap](ROADMAP.md) for what is
-published and what is planned, and [CONTRIBUTING.md](CONTRIBUTING.md) to claim one.
+published and what is planned, and [CONTRIBUTING.md](../CONTRIBUTING.md) to claim one.
 
 ## Anatomy of a pattern
 
@@ -145,7 +145,7 @@ Every pattern uses one template so readers always know where to look. The sectio
 `Reference Implementation`, `Production Variants`, `Benchmarks (optional)`,
 `Related Patterns`, `References`.
 
-See the [template](patterns/_template/PATTERN_TEMPLATE.md) and the
+See the [template](templates/PATTERN_TEMPLATE.md) and the
 [Pattern Anatomy guide](docs/pattern-anatomy.md).
 
 ## Using MAP with AI coding agents
@@ -158,15 +158,15 @@ pattern can be consumed in several ways — see the [pattern file contract](docs
 - Copy **`prompt.md`** into your coding agent to implement the pattern in your project.
 - Use **`acceptance.md`** as the implementation checklist.
 
-For example, [`patterns/retrieval/chunking/prompt.md`](patterns/retrieval/chunking/prompt.md)
+For example, [`patterns/retrieval/chunking/prompt.md`](../.map/patterns/retrieval/chunking/prompt.md)
 can be pasted into Claude Code to implement chunking correctly, and
-[`acceptance.md`](patterns/retrieval/chunking/acceptance.md) verifies the result.
+[`acceptance.md`](../.map/patterns/retrieval/chunking/acceptance.md) verifies the result.
 
 MAP does not replace your coding agent — it gives the agent better **architectural context**
 and guardrails, so its decisions are consistent and reviewable. See the
 [Claude Code example](examples/claude-code/).
 
-The [MAP CLI](https://github.com/rajanbor/map/tree/main/tooling) surfaces this directly:
+The [MAP CLI](https://github.com/rajanbor/map/tree/main/packages/cli) surfaces this directly:
 
 Install it from GitHub (the npm package is not published yet):
 
@@ -195,8 +195,8 @@ MAP uses a fixed workflow so the catalog stays coherent as it grows:
 4. Open a pull request into `dev`. Never open one directly into `main`.
 
 Release happens by merging `dev` into `main`. Nothing goes into `main` except through
-that release merge. Details are in [CONTRIBUTING.md](CONTRIBUTING.md), and please read
-the [Code of Conduct](CODE_OF_CONDUCT.md).
+that release merge. Details are in [CONTRIBUTING.md](../CONTRIBUTING.md), and please read
+the [Code of Conduct](../CODE_OF_CONDUCT.md).
 
 ### Branch model
 
@@ -254,12 +254,12 @@ Nearer-term product goals:
 MAP uses two licenses so it's easy to build on while authorship stays credited:
 
 - **Code** (`reference/`, `examples/`, `scripts/`, and the
-  [CLI repository](https://github.com/rajanbor/map/tree/main/tooling)) — [MIT](LICENSE). Use,
+  [CLI repository](https://github.com/rajanbor/map/tree/main/packages/cli)) — [MIT](../LICENSE). Use,
   copy, modify, fork, ship commercially; just keep the copyright notice.
-- **Content** (`patterns/`, `docs/`, prose, diagrams) — [CC BY 4.0](LICENSE-CONTENT).
+- **Content** (`patterns/`, `docs/`, prose, diagrams) — [CC BY 4.0](../LICENSE-CONTENT).
   Use, share, and adapt freely, including commercially, **with attribution** to MAP.
 - **Name & brand** — "MAP" / "Missing AI Patterns" are reserved; forks should use a
   different name.
 
 Take the ideas and code and run with them; just credit MAP for the writing and don't
-ship your fork under the MAP name. Full details in [LICENSING.md](LICENSING.md).
+ship your fork under the MAP name. Full details in [LICENSING.md](../LICENSING.md).

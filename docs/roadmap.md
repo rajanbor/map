@@ -2,34 +2,44 @@
 
 ## Current limitations
 
-- **Distribution.** Install from this Git repository (`scripts/install.sh`). The
-  `@missing-ai-patterns/cli` 0.5.1 release on npm predates the features described
-  here (no `plan`, `detect`, or `skills`).
-- **Detection is static.** The profiler reads marker files and declared dependencies
-  to a depth of three directories. It does not parse source code, so it cannot tell
-  whether a declared library is used, and it cannot detect API authentication or
-  security controls. Probable signals (database clients, `AGENTS.md`) are labeled.
-- **One default skill source.** Recommendations name skills from configured sources
-  only; the default source is a personal collection, partly in Polish. Add your own
-  sources in `map.config.json`.
-- **Skill audit is heuristic.** It catches known risky patterns, not every harmful
-  instruction.
-- **Project scope only.** Skills install into the project, not into `~/.claude` or
-  other global directories.
-- **Agent paths move.** Skill directories for Cursor, Copilot, and Gemini CLI are
-  recent features; Gemini CLI marks skills experimental.
-- **Agent settings are not managed.** MAP writes instruction files and skills, not
-  permissions, hooks, MCP servers, or model settings.
-- **Patterns.** 5 of 96 catalog patterns are published; the rest are planned or in
-  progress and can be read with `map show` but not adopted with `map add`.
+**Registry**
+
+- The website is prepared for Vercel but not deployed. It publishes through pull requests
+  and keeps votes on GitHub (ADR-0014), so it cannot verify resources.
+- No resource has a verification record. A maintainer has to create a signing key and review
+  each version first.
+- GitHub sign-in and voting on the website need a GitHub App. They are tested against
+  simulated GitHub responses, not yet against GitHub itself.
+- Repository import works with public GitHub repositories only, and not with branch names
+  that contain a slash.
+- Functional evaluation is done by a person. The server never runs submitted code.
+- There is no notification when a submission changes state. Authors check the status page.
+- One server process per data directory. Rate limits are kept in memory and start again
+  after a restart.
+
+**CLI and resources**
+
+- The npm release 0.5.1 is older than this repository. Install from Git.
+- `map add` and `map skills add` are separate. A registry skill goes to `.map/skills/`, and a
+  second command copies it to an agent's directory.
+- The MCP server is experimental and not on npm.
+- Content scans are heuristic. They miss new attacks and report some harmless text.
+- Detection is static. The profiler reads marker files and dependencies to a depth of three
+  directories, and cannot tell whether a declared library is used.
+- The default source for `map skills` is a personal collection, partly in Polish. Add your
+  own in `map.config.json`.
+- MAP writes instruction files and skills for an agent, but not its permissions, hooks, MCP
+  servers, or model settings. Skills install into the project only.
+
+**Content**
+
+- 5 of 96 patterns are published. The others are planned and can be read with
+  `map patterns`, but not installed.
 
 ## Planned
 
-- Source-code analyzers (imports, framework configuration) as separate, opt-in
-  adapters with explicit provenance.
-- Optional skill-to-pattern links validated in Pattern Schema v2.
-- Signed or checksummed skill source indexes.
-- Read-only MCP adapter over the same planner and catalog
-  ([ADR-0006](../.map/decisions/0006-mcp-as-a-separate-adapter.md)).
-- A verification result contract for checking pattern acceptance criteria.
-- An npm release of the current CLI.
+- Deploy the registry and retire the static site.
+- Publish the current packages on npm.
+- Review and verify the curated resources.
+- Optional semantic search behind the existing search interface.
+- Source-code analyzers as separate, opt-in adapters.

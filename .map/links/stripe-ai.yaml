@@ -1,0 +1,5 @@
+repository: https://github.com/stripe/ai
+skills:
+  - path: providers/agent-plugins/plugin/skills/stripe-best-practices
+    category: automation/integrations
+    tags: [payments, stripe]

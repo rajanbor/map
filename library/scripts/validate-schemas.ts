@@ -4,9 +4,8 @@
 import { readFile, readdir } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseYaml } from "../../tooling/packages/cli/src/compiler/yaml-parse.ts";
-
-type JsonSchema = boolean | Record<string, unknown>;
+import type { JsonSchema } from "../../packages/core/src/index.ts";
+import { discoverResources, isRecord, parseTaxonomy, parseYaml, validateJson } from "../../packages/core/src/index.ts";
 
 const WORKSPACE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const SCHEMA_ROOT = join(WORKSPACE_ROOT, "library/schemas");
@@ -28,6 +27,11 @@ const CONTRACTS: readonly Contract[] = [
   { name: "skills-lock", schema: "skills-lock.schema.json", fixtures: "skills-lock" },
   { name: "project-profile", schema: "project-profile.schema.json", fixtures: "project-profile" },
   { name: "plan", schema: "plan.schema.json", fixtures: "plan" },
+  { name: "resource", schema: "resource.schema.json", fixtures: "resource" },
+  { name: "link", schema: "link.schema.json", fixtures: "link" },
+  { name: "taxonomy", schema: "taxonomy.schema.json", fixtures: "taxonomy" },
+  { name: "verification-record", schema: "verification-record.schema.json", fixtures: "verification-record" },
+  { name: "map-lock", schema: "map-lock.schema.json", fixtures: "map-lock" },
 ];
 
 const failures: string[] = [];
@@ -43,7 +47,7 @@ if (checkIndex !== -1) {
     process.exit(2);
   }
   const schema = await readJson(join(SCHEMA_ROOT, schemaName)) as Record<string, unknown>;
-  const errors = validate(await readJson(documentPath), schema, schema);
+  const errors = validate(await readJson(documentPath), schema);
   if (errors.length > 0) {
     errors.forEach((error) => process.stderr.write(`error: ${error}\n`));
     process.exit(1);
@@ -74,13 +78,13 @@ for (const contract of CONTRACTS) {
   }
 
   for (const fixturePath of validPaths) {
-    const errors = validate(await readJson(fixturePath), schema, schema);
+    const errors = validate(await readJson(fixturePath), schema);
     if (errors.length > 0) {
       failures.push(`${display(fixturePath)}: expected valid; ${withRemediation(errors[0]!)}`);
     }
   }
   for (const fixturePath of invalidPaths) {
-    const errors = validate(await readJson(fixturePath), schema, schema);
+    const errors = validate(await readJson(fixturePath), schema);
     if (errors.length === 0) {
       failures.push(`${display(fixturePath)}: expected invalid; add a failing field`);
     }
@@ -90,14 +94,15 @@ for (const contract of CONTRACTS) {
 const projectSchema = await readJson(join(SCHEMA_ROOT, "project.schema.json")) as Record<string, unknown>;
 for (const [name, value] of [
   [".map/map.config.json", await readJson(join(WORKSPACE_ROOT, ".map/map.config.json"))],
-  ["tooling/packages/cli/templates/workspace/map.config.json", await renderedInitConfig()],
+  ["packages/cli/templates/workspace/map.config.json", await renderedInitConfig()],
 ] as const) {
-  const errors = validate(value, projectSchema, projectSchema);
+  const errors = validate(value, projectSchema);
   if (errors.length > 0) failures.push(`${name}: ${withRemediation(errors[0]!)}`);
 }
 
 await validateDecisionDocuments();
 await validatePatternDocuments();
+await validateResources();
 
 if (failures.length > 0) {
   failures.forEach((failure) => process.stderr.write(`error: ${failure}\n`));
@@ -107,160 +112,8 @@ if (failures.length > 0) {
 
 process.stdout.write(`schemas OK: ${CONTRACTS.length} contracts, repository and init manifests valid.\n`);
 
-function validate(
-  value: unknown,
-  schema: JsonSchema,
-  root: Record<string, unknown>,
-  path = "$",
-): string[] {
-  if (schema === true) return [];
-  if (schema === false) return [`${path} is not allowed`];
-
-  const reference = schema.$ref;
-  if (typeof reference === "string") {
-    return validate(value, resolveReference(reference, root), root, path);
-  }
-
-  const errors: string[] = [];
-  if (Array.isArray(schema.allOf)) {
-    schema.allOf.forEach((candidate) => errors.push(...validate(value, candidate as JsonSchema, root, path)));
-  }
-  if (schema.if !== undefined) {
-    const conditionMatches = validate(value, schema.if as JsonSchema, root, path).length === 0;
-    const branch = conditionMatches ? schema.then : schema.else;
-    if (branch !== undefined) errors.push(...validate(value, branch as JsonSchema, root, path));
-  }
-  for (const keyword of ["anyOf", "oneOf"] as const) {
-    const candidates = schema[keyword];
-    if (!Array.isArray(candidates)) continue;
-    const matches = candidates.filter(
-      (candidate) => validate(value, candidate as JsonSchema, root, path).length === 0,
-    ).length;
-    if ((keyword === "anyOf" && matches === 0) || (keyword === "oneOf" && matches !== 1)) {
-      errors.push(`${path} must match ${keyword === "anyOf" ? "at least" : "exactly"} one allowed shape`);
-    }
-  }
-
-  if (schema.const !== undefined && !deepEqual(value, schema.const)) {
-    errors.push(`${path} must equal ${JSON.stringify(schema.const)}`);
-  }
-  if (Array.isArray(schema.enum) && !schema.enum.some((item) => deepEqual(value, item))) {
-    errors.push(`${path} must be one of ${schema.enum.map(String).join(", ")}`);
-  }
-
-  const expectedType = schema.type;
-  if (typeof expectedType === "string" && !matchesType(value, expectedType)) {
-    errors.push(`${path} must be ${expectedType}`);
-    return errors;
-  }
-
-  if (typeof value === "string") validateString(value, schema, path, errors);
-  if (typeof value === "number") validateNumber(value, schema, path, errors);
-  if (Array.isArray(value)) validateArray(value, schema, root, path, errors);
-  if (isRecord(value)) validateObject(value, schema, root, path, errors);
-  return errors;
-}
-
-function validateString(
-  value: string,
-  schema: Record<string, unknown>,
-  path: string,
-  errors: string[],
-): void {
-  if (typeof schema.minLength === "number" && value.length < schema.minLength) {
-    errors.push(`${path} must contain at least ${schema.minLength} character(s)`);
-  }
-  if (typeof schema.pattern === "string" && !new RegExp(schema.pattern, "u").test(value)) {
-    errors.push(`${path} must match ${schema.pattern}`);
-  }
-  if (schema.format === "date-time" && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(value)) {
-    errors.push(`${path} must be an RFC 3339 UTC timestamp`);
-  }
-}
-
-function validateNumber(
-  value: number,
-  schema: Record<string, unknown>,
-  path: string,
-  errors: string[],
-): void {
-  if (typeof schema.minimum === "number" && value < schema.minimum) {
-    errors.push(`${path} must be >= ${schema.minimum}`);
-  }
-  if (typeof schema.maximum === "number" && value > schema.maximum) {
-    errors.push(`${path} must be <= ${schema.maximum}`);
-  }
-}
-
-function validateArray(
-  value: unknown[],
-  schema: Record<string, unknown>,
-  root: Record<string, unknown>,
-  path: string,
-  errors: string[],
-): void {
-  if (typeof schema.minItems === "number" && value.length < schema.minItems) {
-    errors.push(`${path} must contain at least ${schema.minItems} item(s)`);
-  }
-  if (schema.uniqueItems === true && new Set(value.map((item) => JSON.stringify(item))).size !== value.length) {
-    errors.push(`${path} must contain unique items`);
-  }
-  if (schema.items !== undefined) {
-    value.forEach((item, index) => {
-      errors.push(...validate(item, schema.items as JsonSchema, root, `${path}[${index}]`));
-    });
-  }
-}
-
-function validateObject(
-  value: Record<string, unknown>,
-  schema: Record<string, unknown>,
-  root: Record<string, unknown>,
-  path: string,
-  errors: string[],
-): void {
-  if (typeof schema.minProperties === "number" && Object.keys(value).length < schema.minProperties) {
-    errors.push(`${path} must contain at least ${schema.minProperties} field(s)`);
-  }
-
-  const required = Array.isArray(schema.required) ? schema.required : [];
-  required.forEach((key) => {
-    if (typeof key === "string" && !(key in value)) errors.push(`${path}.${key} is required`);
-  });
-
-  const properties = isRecord(schema.properties) ? schema.properties : {};
-  const patterns = isRecord(schema.patternProperties) ? schema.patternProperties : {};
-  for (const [key, item] of Object.entries(value)) {
-    if (key in properties) {
-      errors.push(...validate(item, properties[key] as JsonSchema, root, `${path}.${key}`));
-      continue;
-    }
-    const matching = Object.entries(patterns).filter(([pattern]) => new RegExp(pattern, "u").test(key));
-    if (matching.length > 0) {
-      matching.forEach(([, candidate]) => {
-        errors.push(...validate(item, candidate as JsonSchema, root, `${path}.${key}`));
-      });
-      continue;
-    }
-    if (schema.additionalProperties === false) errors.push(`${path}.${key} is not allowed`);
-  }
-}
-
-function resolveReference(reference: string, root: Record<string, unknown>): JsonSchema {
-  const [resource, fragment = ""] = reference.split("#", 2);
-  let current: unknown = resource === "" ? root : schemaRegistry.get(resource!);
-  if (current === undefined) throw new Error(`unresolved schema resource: ${resource}`);
-  if (fragment === "") return current as JsonSchema;
-  if (!fragment.startsWith("/")) throw new Error(`unsupported schema reference: ${reference}`);
-  for (const encoded of fragment.slice(1).split("/")) {
-    const key = encoded.replace(/~1/g, "/").replace(/~0/g, "~");
-    if (!isRecord(current) || !(key in current)) throw new Error(`unresolved schema reference: ${reference}`);
-    current = current[key];
-  }
-  if (typeof current !== "boolean" && !isRecord(current)) {
-    throw new Error(`schema reference is not a schema: ${reference}`);
-  }
-  return current;
+function validate(value: unknown, schema: JsonSchema): string[] {
+  return validateJson(value, schema, (resource) => schemaRegistry.get(resource));
 }
 
 async function validateDecisionDocuments(): Promise<void> {
@@ -285,7 +138,7 @@ async function validateDecisionDocuments(): Promise<void> {
       failures.push(`${display(path)}: frontmatter must be a mapping`);
       continue;
     }
-    const errors = validate(parsed, schema, schema);
+    const errors = validate(parsed, schema);
     if (errors.length > 0) failures.push(`${display(path)}: ${withRemediation(errors[0]!)}`);
     if (typeof parsed.id === "string") ids.add(parsed.id);
     documents.push({ path, metadata: parsed });
@@ -313,7 +166,7 @@ async function validateDecisionDocuments(): Promise<void> {
 }
 
 async function validatePatternDocuments(): Promise<void> {
-  const patternsRoot = join(WORKSPACE_ROOT, "library/patterns");
+  const patternsRoot = join(WORKSPACE_ROOT, ".map/patterns");
   const categoryEntries = await readdir(patternsRoot, { withFileTypes: true });
   const schema = schemaRegistry.get("pattern.schema.json") as Record<string, unknown>;
   const ids = new Set<string>();
@@ -333,7 +186,7 @@ async function validatePatternDocuments(): Promise<void> {
           failures.push(`${display(path)}: pattern metadata must be a mapping`);
           continue;
         }
-        const errors = validate(parsed, schema, schema);
+        const errors = validate(parsed, schema);
         if (errors.length > 0) failures.push(`${display(path)}: ${withRemediation(errors[0]!)}`);
 
         const expectedId = `${categoryEntry.name}/${patternEntry.name}`;
@@ -366,7 +219,7 @@ async function validatePatternDocuments(): Promise<void> {
   // The bundled snapshot is tracked, unlike the generated library/dist artifact, and
   // contains the complete roadmap catalog needed for referential validation in CI.
   const registry = await readJson(
-    join(WORKSPACE_ROOT, "tooling/packages/cli/registry-snapshot/registry.json"),
+    join(WORKSPACE_ROOT, "packages/cli/registry-snapshot/registry.json"),
   );
   if (isRecord(registry) && Array.isArray(registry.patterns)) {
     for (const entry of registry.patterns.filter(isRecord)) {
@@ -380,6 +233,17 @@ async function validatePatternDocuments(): Promise<void> {
       }
     }
   }
+}
+
+/** Every resource type goes through the loader that the CLI and registry use. */
+async function validateResources(): Promise<void> {
+  const mapDir = join(WORKSPACE_ROOT, ".map");
+  try {
+    parseTaxonomy(await readFile(join(mapDir, "taxonomy.yaml"), "utf8"));
+  } catch (error) {
+    failures.push(`.map/taxonomy.yaml: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  for (const { path, errors } of await discoverResources(mapDir)) failures.push(...errors.map((error) => `.map/${path}: ${error}`));
 }
 
 function relationTargets(metadata: Record<string, unknown>): string[] {
@@ -400,23 +264,6 @@ function hasNonEmptySection(source: string, heading: string): boolean {
   return match !== null && match[1]!.trim().length > 0;
 }
 
-function matchesType(value: unknown, type: string): boolean {
-  if (type === "object") return isRecord(value);
-  if (type === "array") return Array.isArray(value);
-  if (type === "integer") return typeof value === "number" && Number.isInteger(value);
-  if (type === "number") return typeof value === "number" && Number.isFinite(value);
-  if (type === "null") return value === null;
-  return typeof value === type;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function deepEqual(left: unknown, right: unknown): boolean {
-  return JSON.stringify(left) === JSON.stringify(right);
-}
-
 async function readJson(path: string): Promise<unknown> {
   return JSON.parse(await readFile(path, "utf8"));
 }
@@ -429,7 +276,7 @@ async function jsonFiles(path: string): Promise<string[]> {
 }
 
 async function renderedInitConfig(): Promise<unknown> {
-  const path = join(WORKSPACE_ROOT, "tooling/packages/cli/templates/workspace/map.config.json");
+  const path = join(WORKSPACE_ROOT, "packages/cli/templates/workspace/map.config.json");
   const values: Readonly<Record<string, unknown>> = {
     schemaVersion: 4,
     projectName: "schema-fixture",

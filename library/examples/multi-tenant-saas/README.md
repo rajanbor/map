@@ -41,10 +41,10 @@ what they can't do in the UI. One leak is an existential incident.
 ## Selected MAP patterns
 
 - **Tenant Isolation**, **Least-Privilege Tool Access**, **Prompt Injection Defense**,
-  **PII Redaction** — see [Security](../../patterns/security/).
-- **Metadata Filtering** (secure retrieval) — see [Retrieval](../../patterns/retrieval/).
-- **Confirmation-Gated Tools**, **Tool Result Validation** — see [Tool Calling](../../patterns/tool-calling/).
-- **Audit Trails** — see [Observability](../../patterns/observability/).
+  **PII Redaction** — see [Security](../../../.map/patterns/security/).
+- **Metadata Filtering** (secure retrieval) — see [Retrieval](../../../.map/patterns/retrieval/).
+- **Confirmation-Gated Tools**, **Tool Result Validation** — see [Tool Calling](../../../.map/patterns/tool-calling/).
+- **Audit Trails** — see [Observability](../../../.map/patterns/observability/).
 
 ## The core rule
 

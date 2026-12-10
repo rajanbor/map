@@ -1,0 +1,60 @@
+{
+  "name": "@missing-ai-patterns/cli",
+  "version": "0.5.1",
+  "description": "MAP CLI \u2014 initialize, analyze, optimize, and compile an AI engineering workspace.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajanbor/map.git"
+  },
+  "homepage": "https://github.com/rajanbor/map#readme",
+  "bin": {
+    "map": "./dist/map.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "templates",
+    "registry-snapshot"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "map": "node ./bin/map.ts",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "sync-snapshot": "node ./scripts/sync-snapshot.ts"
+  },
+  "keywords": [
+    "ai",
+    "architecture",
+    "patterns",
+    "cli",
+    "rag",
+    "analysis"
+  ],
+  "dependencies": {
+    "@inquirer/prompts": "^7.10.1",
+    "@missing-ai-patterns/core": "workspace:^",
+    "@missing-ai-patterns/registry": "workspace:^",
+    "@missing-ai-patterns/score": "workspace:^",
+    "commander": "^14.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.2",
+    "@vitest/coverage-v8": "^4.1.11",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

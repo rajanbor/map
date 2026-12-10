@@ -16,7 +16,9 @@ Pattern Schema v1 validates the structured identity and decision metadata in
 | `score` | Five MAP Score dimensions, each integer 1–5 |
 
 `kind` defaults to `pattern` for compatibility. `maturity`, aliases, references,
-typed `relations`, and legacy `related` are optional. `related` normalizes to
+typed `relations`, and legacy `related` are optional. `version`, `license`, `author`,
+`tags`, `created`, and `updated` are optional for local use; publishing requires a
+`version`, a `license`, and an `updated` date. `related` normalizes to
 `works_with`; new authoring SHOULD use typed relations once tooling support ships.
 
 ```yaml

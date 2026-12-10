@@ -35,7 +35,7 @@ malpractice or confidentiality breach.
 | Decision | Choice | Why |
 |----------|--------|-----|
 | Ground answers in documents | **RAG** | Answers must come from the actual documents, with sources |
-| Prepare documents | [**Chunking**](../../patterns/retrieval/chunking/) (structure-aware) | Clause/section-aware splits keep legal units intact and citable |
+| Prepare documents | [**Chunking**](../../../.map/patterns/retrieval/chunking/) (structure-aware) | Clause/section-aware splits keep legal units intact and citable |
 | Enforce client boundaries | **Tenant Isolation** + **Metadata Filtering** | Every query is scoped to the caller's client; retrieval physically/logically partitioned |
 | Trust | **Citation Grounding** | Each statement cites a clause; refuse if unsupported |
 | Defend the input | **Prompt Injection Defense** | Documents are untrusted content; a contract must not carry instructions |
@@ -43,11 +43,11 @@ malpractice or confidentiality breach.
 
 ## Selected MAP patterns
 
-- [Chunking](../../patterns/retrieval/chunking/) *(published)* — structure-aware splitting.
-- **RAG**, **Metadata Filtering** — see [Retrieval](../../patterns/retrieval/).
+- [Chunking](../../../.map/patterns/retrieval/chunking/) *(published)* — structure-aware splitting.
+- **RAG**, **Metadata Filtering** — see [Retrieval](../../../.map/patterns/retrieval/).
 - **Tenant Isolation**, **PII Redaction**, **Prompt Injection Defense**, **Citation
-  Grounding** — see [Security](../../patterns/security/).
-- **Audit Trails** — see [Observability](../../patterns/observability/).
+  Grounding** — see [Security](../../../.map/patterns/security/).
+- **Audit Trails** — see [Observability](../../../.map/patterns/observability/).
 
 ## Why MAP recommends this stack
 
@@ -89,4 +89,4 @@ flowchart LR
 - Strict tenant isolation may mean **per-tenant indexes** (more infra) rather than one
   filtered index (cheaper, riskier). For legal, favor isolation over convenience.
 - Aggressive **injection defenses** may occasionally refuse legitimate content — tune with
-  a [Golden Dataset](../../patterns/evaluation/) of real queries.
+  a [Golden Dataset](../../../.map/patterns/evaluation/) of real queries.

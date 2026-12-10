@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/acme/agent-skills",
+  "skills": [
+    {
+      "path": "skills/code-review"
+    }
+  ]
+}

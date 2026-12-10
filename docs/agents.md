@@ -19,7 +19,7 @@ Skill directory paths follow each vendor's documentation as of November 2026
 [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills),
 [Gemini CLI](https://geminicli.com/docs/cli/skills/)). These products change quickly;
 if a path moves, the definitions live in one table in
-[`src/agents/agents.ts`](../tooling/packages/cli/src/agents/agents.ts).
+[`src/agents/agents.ts`](../packages/cli/src/agents/agents.ts).
 
 ## What is shared and what is agent-specific
 
@@ -52,6 +52,7 @@ conflict — suitable for CI.
 
 ## Context size
 
-Generated files contain your `.map/` documents only. Skills are never inlined: agents
+Generated files contain your project notes from `.map/`, and a short list of the resources
+in it with their paths. Resources and skills are never inlined: agents
 discover installed skills natively from their skills directory and load the full
 `SKILL.md` only when relevant. `map optimize` reports the context budget of `.map/`.

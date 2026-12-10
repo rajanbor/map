@@ -38,21 +38,21 @@ being analyzed* and pages scraped from the open web.
 
 | Decision | Choice | Why |
 |----------|--------|-----|
-| Scale reading beyond one context | [**Orchestrator–Worker**](../../patterns/agents/orchestrator-worker/) | One agent drowns at ~30 documents; per-supplier workers with schema-typed results keep synthesis clean, parallel, and per-worker budgeted |
-| Contain hostile documents | [**Prompt Injection Defense**](../../patterns/security/prompt-injection-defense/) | Every document is quarantined per worker; a poisoned filing corrupts at most one worker's rubric, and egress checks catch exfiltration links in the report |
-| Measure report quality | [**LLM-as-Judge**](../../patterns/evaluation/llm-as-judge/) | Faithfulness/completeness/attribution rubric, calibrated on analyst-labeled reports; gates every prompt or model change in CI |
-| Follow-up dialogue | [**Conversation (Buffer) Memory**](../../patterns/memory/conversation-memory/) | The report conversation is hours, not weeks: a budgeted buffer with atomic tool-pair eviction covers it without a memory store |
+| Scale reading beyond one context | [**Orchestrator–Worker**](../../../.map/patterns/agents/orchestrator-worker/) | One agent drowns at ~30 documents; per-supplier workers with schema-typed results keep synthesis clean, parallel, and per-worker budgeted |
+| Contain hostile documents | [**Prompt Injection Defense**](../../../.map/patterns/security/prompt-injection-defense/) | Every document is quarantined per worker; a poisoned filing corrupts at most one worker's rubric, and egress checks catch exfiltration links in the report |
+| Measure report quality | [**LLM-as-Judge**](../../../.map/patterns/evaluation/llm-as-judge/) | Faithfulness/completeness/attribution rubric, calibrated on analyst-labeled reports; gates every prompt or model change in CI |
+| Follow-up dialogue | [**Conversation (Buffer) Memory**](../../../.map/patterns/memory/conversation-memory/) | The report conversation is hours, not weeks: a budgeted buffer with atomic tool-pair eviction covers it without a memory store |
 | Right-size the models | **Model Cascade** (cheap-first) | Extraction workers run a small model; only synthesis and judging use the frontier model |
 | Keep it operable | **Tracing** + **Token & Cost Tracking** | One task id spans orchestrator, workers, and judge; the 3–15× fan-out cost is a dashboard number |
 
 ## Selected MAP patterns
 
-- [Orchestrator–Worker](../../patterns/agents/orchestrator-worker/) *(published)* — decompose per supplier/topic; validate structured worker results; synthesize with provenance.
-- [Prompt Injection Defense](../../patterns/security/prompt-injection-defense/) *(published)* — quarantine + marking inside each worker; egress filtering on the final report.
-- [LLM-as-Judge](../../patterns/evaluation/llm-as-judge/) *(published)* — anchored rubric, calibration set from analyst labels, per-criterion regression gates.
-- [Conversation (Buffer) Memory](../../patterns/memory/conversation-memory/) *(published)* — the follow-up session's recency layer.
-- [Chunking](../../patterns/retrieval/chunking/) *(published)* — documents are chunked per worker for retrieval within each sub-task.
-- **Model Cascade**, **Tracing**, **Token & Cost Tracking** — see [Performance](../../patterns/performance/) and [Observability](../../patterns/observability/).
+- [Orchestrator–Worker](../../../.map/patterns/agents/orchestrator-worker/) *(published)* — decompose per supplier/topic; validate structured worker results; synthesize with provenance.
+- [Prompt Injection Defense](../../../.map/patterns/security/prompt-injection-defense/) *(published)* — quarantine + marking inside each worker; egress filtering on the final report.
+- [LLM-as-Judge](../../../.map/patterns/evaluation/llm-as-judge/) *(published)* — anchored rubric, calibration set from analyst labels, per-criterion regression gates.
+- [Conversation (Buffer) Memory](../../../.map/patterns/memory/conversation-memory/) *(published)* — the follow-up session's recency layer.
+- [Chunking](../../../.map/patterns/retrieval/chunking/) *(published)* — documents are chunked per worker for retrieval within each sub-task.
+- **Model Cascade**, **Tracing**, **Token & Cost Tracking** — see [Performance](../../../.map/patterns/performance/) and [Observability](../../../.map/patterns/observability/).
 
 ## Rejected alternatives
 

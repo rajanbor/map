@@ -24,7 +24,10 @@ the standard changes `specVersion` without silently rewriting user configuration
 | `specVersion` | no | MAP Standard version; generated for new workspaces. |
 | `project` | yes | Name, creation time, and detected languages. |
 | `analysis` | yes | Analyzer IDs plus project-relative include/exclude globs. |
-| `registry` | yes | `default`, a URL, or a local registry source. |
+| `registry.source` | yes | `default`, a URL, or a local registry source. |
+| `registry.role` | no | `consumer` (default) or `publisher`. Only a publisher workspace can be built into a registry. |
+| `registry.trustedKeys` | no | Public keys (`ed25519:…`) whose [verification records](verification-record.md) this project accepts. |
+| `registry.api` | no | URL of a registry server, used by `map publish` and to download community releases. |
 | `packs` | no | Unique namespaced pack requirements and optional version ranges. |
 | `tools` | no | Project tool settings, currently the token optimizer. |
 | `sources` | no | Markdown globs loaded from `.map/`; defaults to `**/*.md`. |

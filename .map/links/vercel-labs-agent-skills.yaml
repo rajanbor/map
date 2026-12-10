@@ -1,0 +1,8 @@
+repository: https://github.com/vercel-labs/agent-skills
+skills:
+  - path: skills/react-best-practices
+    category: engineering/frontend
+    tags: [react, nextjs, performance]
+  - path: skills/react-native-skills
+    category: engineering/mobile
+    tags: [react-native, expo]

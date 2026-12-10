@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "ai",
+      "name": "Artificial Intelligence"
+    },
+    {
+      "id": "ai/retrieval",
+      "name": "Retrieval",
+      "patternCategory": "retrieval",
+      "aliases": [
+        "rag"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "replacedBy": "ai/retrieval"
+    }
+  ],
+  "synonyms": [
+    {
+      "terms": [
+        "llm",
+        "language model"
+      ]
+    }
+  ]
+}

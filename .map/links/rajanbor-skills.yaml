@@ -1,0 +1,22 @@
+repository: https://github.com/rajanbor/skills
+skills:
+  - path: web/design-guardrails
+    category: design
+    tags: [design-tokens]
+  - path: web/wordpress-tailwind-theme
+    name: WordPress Tailwind Theme
+    category: engineering/frontend
+    tags: [wordpress, tailwind]
+  - path: cybersec/wordpress-security-audit
+    name: WordPress Security Audit
+    category: security/application
+    tags: [wordpress, audit]
+  - path: dev/python-project
+    category: engineering/backend
+    tags: [python, uv]
+  - path: dev/rust-project
+    category: engineering/systems
+    tags: [rust]
+  - path: writing/polish-natural-writing
+    category: documentation
+    tags: [polish, writing]

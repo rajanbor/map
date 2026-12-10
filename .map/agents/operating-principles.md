@@ -11,9 +11,9 @@ targets: [agents, claude, gemini, cursor, copilot]
 
 ## Mission
 
-Improve MAP as a vendor-neutral, Git-native standard. Treat `.map/` as canonical
-project knowledge, `library/` as reusable contracts and patterns, `tooling/` as their
-reference implementation, and `apps/` as consumers.
+Improve MAP as a vendor-neutral, Git-native standard. Treat `.map/` as the canonical
+store for resources and project knowledge, `library/` as contracts, schemas, and guides,
+`packages/` as their implementation, and `apps/` as consumers.
 
 ## Instruction order
 

@@ -2,27 +2,34 @@
   <img src="library/assets/map-logo.png" alt="MAP logo" width="160" />
 </p>
 
-<h1 align="center">MAP — AI Development Environment Manager</h1>
+<h1 align="center">Missing AI Patterns</h1>
 
 <p align="center">
-  Prepare, configure, and maintain AI coding environments across projects and agents.
+  Find, check, install, and share reusable skills, patterns, workflows, and knowledge for AI tools.
 </p>
 
 <p align="center">
   <a href="https://github.com/rajanbor/map/actions/workflows/ci.yml"><img src="https://github.com/rajanbor/map/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="library/LICENSE"><img src="https://img.shields.io/badge/code-MIT-2ea44f" alt="Code license: MIT" /></a>
-  <a href="library/LICENSE-CONTENT"><img src="https://img.shields.io/badge/content-CC_BY_4.0-blue" alt="Content license: CC BY 4.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-2ea44f" alt="Code license: MIT" /></a>
+  <a href="LICENSE-CONTENT"><img src="https://img.shields.io/badge/content-CC_BY_4.0-blue" alt="Content license: CC BY 4.0" /></a>
   <img src="https://img.shields.io/badge/Node.js-%E2%89%A520-43853d" alt="Node.js 20 or newer" />
 </p>
 
 ## What is MAP?
 
-MAP is a command-line tool that looks at a software project, works out its stack and
-which AI coding agents it uses, and sets up a consistent environment for those
-agents: instruction files, Agent Skills, and engineering patterns. It is for
-developers and teams who use Claude Code, Codex, Cursor, GitHub Copilot, or Gemini CLI
-across several projects. MAP does not write your application code — your coding agent
-does. MAP prepares and maintains the configuration around it.
+MAP has three parts that use one resource format:
+
+- **`.map/`**, a directory in your project that holds AI resources and project knowledge
+  as plain files in Git.
+- **The `map` command**, which detects your stack and coding agents, installs and checks
+  resources, and writes the instruction files that Claude Code, Codex, Cursor, GitHub
+  Copilot, and Gemini CLI read.
+- **The registry**, a website and API to search, inspect, and vote on resources. New ones
+  are published through pull requests.
+
+A [read-only MCP server](docs/integrations/mcp.md) gives other AI clients access to the
+same resources. MAP does not write application code, and it never runs the scripts inside
+a resource.
 
 ## Why MAP?
 
@@ -53,7 +60,12 @@ Then, in your project:
 cd my-project
 map plan      # see what MAP would do — writes nothing
 map init      # review, confirm, apply
+map search rag
+map add pattern/retrieval/chunking
 ```
+
+To run the registry website on your computer, see
+[Running a registry](docs/registry/hosting.md).
 
 ## How it works
 
@@ -82,6 +94,12 @@ flowchart TD
   CSS; Docker, Compose, GitHub Actions, PostgreSQL, Redis, Prisma, Drizzle; Vitest,
   Jest, pytest, Cargo, ESLint, Prettier, Ruff; nested workspaces in monorepos. Every
   signal is `confirmed` or `probable` and cites a file.
+- **Resources** — nine types in [one format](docs/resources.md): search, install with
+  dependencies, compare, update, and remove. `.map/map.lock` pins versions and digests.
+- **Verification** — [signed review records](docs/trust/verification.md) for single
+  versions, checked on your computer. An author cannot mark a resource as verified.
+- **Registry** — website and [API](docs/registry/api.md) with typo-tolerant search and
+  votes. New resources arrive through pull requests.
 - **Agent Skills** — list, search, inspect, recommend, install, update, remove, and
   audit skills in the standard `SKILL.md` format, from any Git repository or local
   folder. Default source: [`rajanbor/skills`](https://github.com/rajanbor/skills).
@@ -97,8 +115,8 @@ flowchart TD
 - **Instruction generation** — one `.map/` source compiled into each agent's native
   file. Generated files carry a hash, so MAP detects hand edits and never replaces a
   file it did not write.
-- **Pattern library** — 96 AI engineering patterns (5 published with prompts and
-  acceptance criteria) with trade-offs, failure modes, and relationships.
+- **Pattern library** — a catalog of 96 AI engineering patterns, of which 5 are published
+  with prompts and acceptance criteria, with trade-offs, failure modes, and relationships.
 - **Health checks** — `map doctor`, `map sync --check`, and `map skills audit` for CI.
 
 ## Supported agents
@@ -118,26 +136,19 @@ Details and sources: [docs/agents.md](docs/agents.md).
 
 | Command | What it does |
 |---|---|
-| `map detect [path]` | Show the detected stack and agents with evidence. |
-| `map plan [path]` | Show what `init` would set up. Writes nothing. |
-| `map init` | Plan, confirm, and apply. `--yes` for safe non-interactive defaults. |
-| `map profiles` | List development profiles. |
-| `map skills list \| search \| info` | Browse skills from configured sources. |
-| `map skills suggest` | Recommend skills for this project, with evidence. |
-| `map skills add <name...>` | Audit and install skills; update the lockfile. |
-| `map skills install` | Reinstall the exact locked revisions. |
-| `map skills update \| remove \| audit` | Maintain installed skills. |
-| `map sync [--check]` | Regenerate agent instruction files from `.map/`. |
-| `map scan` / `map suggest` | Detect AI architecture concepts and suggest patterns. |
-| `map list` / `map search` / `map show <id>` | Browse the pattern catalog. |
-| `map add <pattern-id>` | Copy a published pattern's prompt and acceptance criteria into `.map/`. |
-| `map doctor` | Check workspace, compiler, registry, and installed skills. |
-| `map optimize` | Measure the context size of `.map/` against a budget. |
+| `map detect`, `map plan`, `map init` | Detect the project, show a plan, apply it. |
+| `map sync [--check]` | Write agent instruction files from `.map/`. |
+| `map search`, `map list`, `map show <ref>` | Find and read resources of every type. |
+| `map add`, `map update`, `map diff`, `map remove` | Manage installed resources. |
+| `map validate`, `map verify`, `map audit` | Check format, integrity, trust, and risky content. |
+| `map publish <ref>` | Submit a resource to a registry for review. |
+| `map skills …` | Manage Agent Skills from Git repositories. |
+| `map scan`, `map suggest` | Detect AI architecture and suggest patterns. |
+| `map doctor`, `map optimize` | Check the workspace and its context size. |
 
-Common flags: `--json` (versioned output on stdout), `--agents claude,codex`,
-`--profile webapp,security-first`, `--dry-run`, `--no-skills` (offline). Exit code 0
-means success; 1 means an error, a conflict, a missing approval, or a failed check.
-`analyze`, `recommend`, `patterns`, and `explain` remain as older names.
+Every option is in the [command reference](docs/cli.md). Add `--json` for versioned
+machine-readable output. Exit code 0 means success; 1 means an error, a conflict, a missing
+approval, or a failed check. Older command names still work.
 
 ## Use cases
 
@@ -240,40 +251,42 @@ ones); skills are agent instructions. MAP keeps the two separate.
 
 | Path | Contents |
 |---|---|
-| [`tooling/`](tooling/) | The TypeScript CLI (`packages/cli`) plus the registry and score packages. |
-| [`library/`](library/) | Pattern library, JSON Schemas and their guides, examples, reference implementations. |
-| [`docs/`](docs/) | User and architecture documentation. |
-| [`apps/website/`](apps/website/) | Static pattern browser built from the registry. |
-| [`.map/`](.map/) | MAP's own workspace; `CLAUDE.md`, `AGENTS.md`, and `GEMINI.md` are generated from it. |
-| [`scripts/`](scripts/) | The installer. |
-
-A project set up by MAP gets `.map/` (configuration, notes, decisions, profiles,
-lockfile), generated instruction files, and skill directories such as
-`.claude/skills/`.
+| [`.map/`](.map/) | The published resources, taxonomy, and decisions. The source of truth. |
+| [`packages/core`](packages/core/) | Resource model, validation, search, trust, and installation. |
+| [`packages/cli`](packages/cli/) | The `map` command. |
+| [`packages/mcp`](packages/mcp/) | Read-only MCP server. |
+| [`packages/registry`](packages/registry/), [`packages/score`](packages/score/) | Published data contracts. |
+| [`apps/registry`](apps/registry/) | Registry website and API. |
+| [`apps/website`](apps/website/) | Earlier static pattern browser, in use until the registry is deployed. |
+| [`library/`](library/) | JSON Schemas and their guides, templates, roadmap, registry build. |
+| [`docs/`](docs/) | Documentation, also served by the registry at `/docs`. |
 
 ## Development
 
+Requirements: Node.js 22.18 or newer and pnpm (or `corepack`).
+
 ```bash
-cd tooling
-corepack pnpm install --frozen-lockfile
-corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build
-node packages/cli/bin/map.ts --help      # run the CLI from source
+pnpm install
 ```
 
-Tests run offline. Edit `.map/` rather than the generated `CLAUDE.md`/`AGENTS.md`, and
-run `map sync` afterwards. See the [contribution guide](library/CONTRIBUTING.md).
+```bash
+pnpm build && pnpm lint && pnpm typecheck && pnpm test
+```
+
+Tests run offline. Build once before you run the registry, the MCP server, or the tests,
+because packages use each other's build output. Edit `.map/` rather than the generated
+`CLAUDE.md` and `AGENTS.md`, and run `map sync` afterwards. See the
+[contribution guide](CONTRIBUTING.md) and the [architecture](docs/architecture.md).
 
 ## Limitations and roadmap
 
-Detection is static and three levels deep; the skill audit is heuristic; skills
-install per project only; the default skill source is small and partly in Polish;
-pattern-to-skill links exist only through profiles. Full list and plans:
-[docs/roadmap.md](docs/roadmap.md).
+The registry website is not deployed yet, no resource is verified yet, and the packages on
+npm are older than this repository. The full list is in [docs/roadmap.md](docs/roadmap.md).
 
 ## License
 
-Code (`tooling/`, `scripts/`, reference implementations, examples) is
-[MIT](library/LICENSE). Patterns and documentation are
-[CC BY 4.0](library/LICENSE-CONTENT). The MAP name and logo are not licensed; see
-[LICENSING.md](library/LICENSING.md). Skills installed from external sources keep
+Code (`packages/`, `apps/`, `scripts/`, reference implementations, examples) is
+[MIT](LICENSE). Patterns and documentation are
+[CC BY 4.0](LICENSE-CONTENT). The MAP name and logo are not licensed; see
+[LICENSING.md](LICENSING.md). Skills installed from external sources keep
 their own licenses.

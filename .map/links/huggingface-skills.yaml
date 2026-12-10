@@ -1,0 +1,6 @@
+repository: https://github.com/huggingface/skills
+skills:
+  - path: skills/trl-training
+    name: TRL Training
+    category: ai/machine-learning
+    tags: [fine-tuning, trl]

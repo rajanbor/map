@@ -1,0 +1,45 @@
+{
+  "name": "@missing-ai-patterns/core",
+  "version": "0.5.1",
+  "description": "MAP core: the resource model, validation, search, verification, and installation shared by every MAP interface.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajanbor/map.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/rajanbor/map#readme",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "ai",
+    "agent-skills",
+    "patterns",
+    "registry"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.20.2",
+    "@vitest/coverage-v8": "^4.1.11",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

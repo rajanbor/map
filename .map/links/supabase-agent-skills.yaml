@@ -1,0 +1,5 @@
+repository: https://github.com/supabase/agent-skills
+skills:
+  - path: skills/supabase-postgres-best-practices
+    category: data/databases
+    tags: [postgres, sql, performance]

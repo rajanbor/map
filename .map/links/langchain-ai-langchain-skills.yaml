@@ -1,0 +1,5 @@
+repository: https://github.com/langchain-ai/langchain-skills
+skills:
+  - path: skills/langchain-eval-engineering
+    category: ai/evaluation
+    tags: [langchain, evals]

@@ -1,8 +1,39 @@
 # Architecture
 
-MAP is a local, deterministic CLI. It reads a project as data, plans configuration,
-and writes only files it owns or the user approved. It never runs project code, skill
-scripts, or a language model.
+`.map/` is the source of truth for resources. One core package defines what a resource is,
+and every interface uses it.
+
+```text
+  .map/ (resources, taxonomy)          submission (website, CLI, API)
+        │                                     │
+        │ validate                            │ validate, scan, human review
+        └──────────────┬──────────────────────┘
+                       ▼
+          immutable release files + digests
+                       │  (rebuildable)
+                       ▼
+        registry index ──► search, website, API, registry.json
+                                              │
+                              CLI, MCP ◄──────┘  check digest, signature, revocation
+```
+
+| Package | Responsibility |
+|---|---|
+| [`packages/core`](../packages/core/src) | Resource types and manifests, YAML and JSON Schema validation, taxonomy, search, audit, releases, verification, dependency resolution, installation, lockfiles. No terminal, HTTP server, or MCP code. |
+| [`packages/cli`](../packages/cli/src) | The `map` command: project detection, planning, agent files, and thin handlers over core. |
+| [`packages/mcp`](../packages/mcp/src) | Read-only MCP tools over the same functions. |
+| [`packages/registry`](../packages/registry/src), [`packages/score`](../packages/score/src) | Small contracts that are already published on npm. |
+| [`apps/registry`](../apps/registry/src) | Website, API, and moderation. Operational data is in SQLite. |
+| [`library/`](../library) | JSON Schemas, guides, templates, and the static registry build. |
+
+The reasons are recorded in [decisions 0008 to 0013](../.map/decisions/README.md). The
+audit of the previous structure and the migration plan are in the
+[platform evolution plan](../.map/architecture/platform-evolution.md).
+
+## Setting up a project
+
+`map init` reads a project as data, plans configuration, and writes only files it owns or
+the user approved. It never runs project code, skill scripts, or a language model.
 
 ```text
                  project files (read as data)
@@ -29,27 +60,20 @@ scripts, or a language model.
     truth)            ownership hashes)    project writes)
 ```
 
-## Modules
-
-All CLI code lives in [`tooling/packages/cli/src`](../tooling/packages/cli/src):
+## CLI modules
 
 | Module | Responsibility |
 |---|---|
 | `project/` | Project Profiler: bounded traversal, evidence with `confirmed`/`probable` certainty, nested workspaces. `detect.ts` derives `map init` config facts from it. |
 | `agents/` | One table of supported agents: detection markers, instruction target, skills directory, shared-directory rules. |
 | `analyzer/`, `recommendation/` | AI-architecture concept scan from dependency manifests and the pattern rule table (`map scan`, `map suggest`). |
-| `skills/` | Agent Skills: metadata validation, git/local sources, catalog, audit, lockfile, installer, recommendations, and the use cases shared by commands. |
+| `skills/`, `resources/` | Use cases for Agent Skills and for registry resources. The shared logic is in core. |
 | `profiles/` | Development profiles as data: skill names, pattern ids, conventions. |
 | `plan/` | Planner (`buildPlan`) and the non-destructive workspace apply step used by `map init`. |
 | `compiler/` | `.map/` → agent instruction files, with content-hash ownership and conflict detection. |
 | `knowledge/`, `graph/` | Pattern registry loading (bundled snapshot, user cache, override) and the relationship graph. |
 | `config/`, `scaffold/`, `storage/`, `reporting/` | `map.config.json` parsing, template rendering, filesystem port, output. |
 | `cli/` | Commander wiring and thin command handlers. |
-
-Two small packages stay separate because they are published on npm as independent
-contracts: `@missing-ai-patterns/registry` (registry document types and parser) and
-`@missing-ai-patterns/score` (MAP Score). Inside this repository the CLI is their only
-consumer; merging them would break their published import paths for no gain.
 
 ## Boundaries and rules
 
@@ -62,7 +86,11 @@ consumer; merging them would break their published import paths for no gain.
   [`library/schemas`](../library/schemas/).
 - **Skills trust model** ([ADR-0007](../.map/decisions/0007-agent-skills-and-trust-model.md)).
   See [skills.md](skills.md#security-model).
-- **Network.** Only git skill sources (`map skills …`, `map plan`, `map init` when no
+- **Resources and trust** ([ADR-0008](../.map/decisions/0008-unified-resource-model.md),
+  [ADR-0011](../.map/decisions/0011-verification-trust-model.md)).
+  See the [security model](trust/security-model.md).
+- **Network.** Resource commands contact the registry server only to download a release
+  that the cached index does not embed, or to publish. Only git skill sources (`map skills …`, `map plan`, `map init` when no
   cache exists or `--refresh` is given) and `map update` (pattern registry) use the
   network. `--no-skills` and `MAP_OFFLINE=1` make every command offline.
 
@@ -75,28 +103,3 @@ consumer; merging them would break their published import paths for no gain.
 | External content | fetched skills, downloaded registry | Untrusted: structurally validated, audited, never executed. |
 | Approved skills | entries in `skills.lock.json` | Installed as files only; approval grants no permission to run code. |
 | Executable scripts | `scripts/` in skills | Never run by MAP; execute bit kept only with `--allow-scripts`. |
-
-## Repository assessment (November 2026)
-
-The audit before this change found, from the code rather than the docs:
-
-- **Working:** pattern registry build and validation (96 patterns, 5 published),
-  dependency-manifest scanner, rule-based pattern recommendations, context compiler
-  for five targets, token optimizer, doctor, and 146 passing tests.
-- **Gaps:** detection covered root-level languages only (no frameworks, agents, or
-  nested projects); no skills support; `map sync` overwrote hand-written
-  `CLAUDE.md`/`AGENTS.md` without warning; `map add` trusted registry file names
-  (path traversal through a tampered registry cache); `pnpm map` crashed because one
-  constructor used TypeScript-only syntax.
-- **Dead code:** an unused knowledge-base abstraction, an unused plugin interface, a
-  null recommender, an unused rich `Pattern` type, and a placeholder `diff` command.
-- **Duplication:** GitHub workflows and templates under `library/.github` and
-  `tooling/.github` that GitHub never runs, duplicate license and editor config,
-  three places for specification prose, and roughly 1,000 lines of planning and audit
-  documents describing intended rather than actual behavior.
-
-This change removed the dead code and duplicates, moved repository metadata to the
-root `.github/`, put each schema guide next to its schema, and kept the
-`library`/`tooling`/`apps` layout: the pattern library, the CLI workspace, and the
-website have different contributors, licenses for content, and release cycles, so
-merging them would not simplify anything real.

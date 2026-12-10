@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rajanbor/map/main/library/schemas/taxonomy.schema.json",
+  "title": "MAP taxonomy",
+  "description": "Subject categories and search synonyms. The single definition is .map/taxonomy.yaml.",
+  "type": "object",
+  "required": [
+    "version",
+    "categories"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+(?:/[a-z0-9-]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "patternCategory": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "First segment of pattern ids in this category."
+          },
+          "replacedBy": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+(?:/[a-z0-9-]+)*$",
+            "description": "Marks the category as deprecated."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "synonyms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "terms"
+        ],
+        "properties": {
+          "terms": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

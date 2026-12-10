@@ -1,0 +1,159 @@
+{
+  "sections": {
+    "Getting started": "Pierwsze kroki",
+    "MAP": "MAP",
+    "CLI": "CLI",
+    "Registry": "Rejestr",
+    "Trust and security": "Zaufanie i bezpieczeństwo",
+    "Integrations": "Integracje",
+    "Contributing": "Współtworzenie"
+  },
+  "pages": {
+    "": {
+      "title": "Wprowadzenie",
+      "file": "docs/pl/README.md",
+      "source": "eacc8dd10ec1"
+    },
+    "getting-started": {
+      "title": "Pierwszy projekt",
+      "file": "docs/pl/getting-started.md",
+      "source": "37f95cb57c6a"
+    },
+    "map-directory": {
+      "title": "Katalog .map",
+      "file": "docs/pl/map-directory.md",
+      "source": "7703c2780e0a"
+    },
+    "resources": {
+      "title": "Format zasobu",
+      "file": "docs/pl/resources.md",
+      "source": "573e3f7efe5e"
+    },
+    "taxonomy": {
+      "title": "Kategorie",
+      "file": "docs/pl/taxonomy.md",
+      "source": "0f1d00030219"
+    },
+    "cli": {
+      "title": "Komendy"
+    },
+    "skills": {
+      "title": "Agent Skills",
+      "file": "docs/pl/skills.md",
+      "source": "528899f6fabf"
+    },
+    "registry/search": {
+      "title": "Wyszukiwanie i ranking",
+      "file": "docs/pl/registry/search.md",
+      "source": "aa50aea06aaa"
+    },
+    "registry/publishing": {
+      "title": "Publikowanie",
+      "file": "docs/pl/registry/publishing.md",
+      "source": "21569f68cfc7"
+    },
+    "registry/api": {
+      "title": "API",
+      "file": "docs/pl/registry/api.md",
+      "source": "9aae05cf7252"
+    },
+    "registry/hosting": {
+      "title": "Uruchomienie strony",
+      "file": "docs/pl/registry/hosting.md",
+      "source": "e5261e654c04"
+    },
+    "trust/verification": {
+      "title": "Weryfikacja",
+      "file": "docs/pl/trust/verification.md",
+      "source": "dbb7a471e409"
+    },
+    "trust/security-model": {
+      "title": "Model bezpieczeństwa",
+      "file": "docs/pl/trust/security-model.md",
+      "source": "5d860564f17d"
+    },
+    "trust/reporting": {
+      "title": "Zgłaszanie podatności",
+      "file": "docs/pl/trust/reporting.md",
+      "source": "1fb976763a26"
+    },
+    "integrations/agents": {
+      "title": "Agenci programistyczni",
+      "file": "docs/pl/agents.md",
+      "source": "b52f42c9cf8a"
+    },
+    "integrations/mcp": {
+      "title": "Serwer MCP",
+      "file": "docs/pl/integrations/mcp.md",
+      "source": "836f3192431f"
+    },
+    "contributing": {
+      "title": "Jak pomóc"
+    },
+    "contributing/architecture": {
+      "title": "Architektura"
+    },
+    "contributing/roadmap": {
+      "title": "Ograniczenia i plany"
+    }
+  },
+  "categories": {
+    "engineering": "Inżynieria oprogramowania",
+    "engineering/frontend": "Frontend",
+    "engineering/backend": "Backend",
+    "engineering/mobile": "Aplikacje mobilne",
+    "engineering/desktop": "Aplikacje desktopowe",
+    "engineering/systems": "Programowanie systemowe",
+    "engineering/architecture": "Architektura",
+    "engineering/testing": "Testowanie",
+    "ai": "Sztuczna inteligencja",
+    "ai/retrieval": "Wyszukiwanie wiedzy",
+    "ai/memory": "Pamięć",
+    "ai/agents": "Agenci",
+    "ai/security": "Bezpieczeństwo AI",
+    "ai/context": "Zarządzanie kontekstem",
+    "ai/evaluation": "Ewaluacja",
+    "ai/performance": "Wydajność",
+    "ai/routing": "Routing",
+    "ai/tool-calling": "Wywoływanie narzędzi",
+    "ai/observability": "Obserwowalność",
+    "ai/models": "Integracja modeli",
+    "ai/machine-learning": "Uczenie maszynowe",
+    "security": "Cyberbezpieczeństwo",
+    "security/application": "Bezpieczeństwo aplikacji",
+    "security/infrastructure": "Bezpieczeństwo infrastruktury",
+    "security/identity": "Tożsamość i dostęp",
+    "security/secure-development": "Bezpieczne wytwarzanie",
+    "infrastructure": "Infrastruktura",
+    "infrastructure/networking": "Sieci",
+    "infrastructure/cloud": "Chmura",
+    "infrastructure/containers": "Kontenery",
+    "infrastructure/operating-systems": "Systemy operacyjne",
+    "infrastructure/virtualization": "Wirtualizacja",
+    "data": "Dane",
+    "data/databases": "Bazy danych",
+    "data/engineering": "Inżynieria danych",
+    "data/analytics": "Analityka",
+    "automation": "Automatyzacja",
+    "automation/workflows": "Procesy",
+    "automation/ci-cd": "CI/CD",
+    "automation/integrations": "Integracje",
+    "research": "Badania",
+    "design": "Projektowanie",
+    "business": "Biznes",
+    "documentation": "Dokumentacja"
+  },
+  "resources": {
+    "knowledge/ai-engineering-glossary@1.0.0": "Krótkie, niezależne od frameworków definicje pojęć używanych we wzorcach MAP, od agenta po token.",
+    "pattern/agents/orchestrator-worker@1.0.0": "Uprzywilejowany orkiestrator dzieli zadanie na ograniczone podzadania, zleca je agentom roboczym z osobnym kontekstem i wąskim zestawem narzędzi (równolegle, gdy to możliwe), sprawdza ustrukturyzowane wyniki i składa z nich odpowiedź.",
+    "pattern/evaluation/llm-as-judge@1.0.0": "Oceniaj wyniki AI modelem sędzią, który ma jawne kryteria i jest skalibrowany do ocen ludzi. Subiektywna jakość staje się mierzalną liczbą, którą można testować pod kątem regresji, a błędy samego sędziego są mierzone i kontrolowane.",
+    "pattern/memory/conversation-memory@1.0.0": "Dołączaj trwającą rozmowę (wiadomości, wywołania narzędzi i ich wyniki) do każdego wywołania modelu z bufora o jawnym limicie tokenów. Reguła usuwania chroni prompt systemowy, ostatnie tury i pary wywołanie–wynik.",
+    "pattern/retrieval/chunking@1.0.0": "Dziel dokumenty na mniejsze, samodzielne fragmenty, aby wyszukiwanie zwracało właściwy fragment zamiast całego dokumentu.",
+    "pattern/security/prompt-injection-defense@1.0.0": "Traktuj każdy niezaufany tekst, który trafia do modelu (dane od użytkownika, pobrane dokumenty, wyniki narzędzi), jako dane z możliwymi wrogimi instrukcjami. Nakładaj warstwy ochrony, aby te instrukcje nie zamieniły się w działania.",
+    "reference/chunking-python@1.0.0": "Podział na fragmenty o stałej długości, rekurencyjny i według struktury, w czystym Pythonie bez zależności.",
+    "reference/chunking-typescript@1.0.0": "Wersja TypeScript implementacji podziału na fragmenty, z testami i bez zależności.",
+    "reference/conversation-memory-python@1.0.0": "Bufor wiadomości z limitem tokenów i regułami usuwania, których działanie można obserwować.",
+    "reference/prompt-injection-defense-python@1.0.0": "Kwarantanna niezaufanych danych wejściowych i kontrola danych wyjściowych, czyli dwie najtańsze warstwy ochrony.",
+    "skill/map-resource-authoring@1.0.0": "Napisz lub sprawdź zasób MAP (umiejętność, wzorzec, proces, wiedzę, narzędzie, zasady, ewaluację, specyfikację lub implementację referencyjną), aby przeszedł walidację i nadawał się do publikacji. Używaj przy tworzeniu plików w .map/, dodawaniu metadanych do map.yaml lub SKILL.md oraz przygotowaniu zgłoszenia do rejestru."
+  }
+}

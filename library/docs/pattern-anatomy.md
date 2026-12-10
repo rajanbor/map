@@ -3,7 +3,7 @@
 Every MAP pattern uses the same structure so readers can navigate any article
 instantly and compare patterns side by side. This guide explains what each section is
 for and how to write it well. The machine-readable starting point is
-[`patterns/_template/PATTERN_TEMPLATE.md`](../patterns/_template/PATTERN_TEMPLATE.md).
+[`patterns/_template/PATTERN_TEMPLATE.md`](../templates/PATTERN_TEMPLATE.md).
 
 ## Required sections
 

@@ -123,7 +123,7 @@ function scoreLine(score) {
 }
 
 function patternUrl(id) {
-  return `https://github.com/rajanbor/map/tree/main/library/patterns/${encodeURI(id)}/`;
+  return `https://github.com/rajanbor/map/tree/main/.map/patterns/${encodeURI(id)}/`;
 }
 
 function footer(doc) {

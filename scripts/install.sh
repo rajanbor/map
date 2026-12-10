@@ -3,7 +3,7 @@ set -euo pipefail
 
 map_repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 map_install_dir="${MAP_INSTALL_DIR:-${HOME}/.local/bin}"
-map_executable="${map_repo_root}/tooling/packages/cli/dist/map.js"
+map_executable="${map_repo_root}/packages/cli/dist/map.js"
 map_link="${map_install_dir}/map"
 
 if ! command -v node >/dev/null 2>&1; then
@@ -38,7 +38,7 @@ fi
 
 echo "Building MAP from ${map_repo_root}"
 (
-  cd "${map_repo_root}/tooling"
+  cd "${map_repo_root}"
   "${map_package_manager[@]}" install --frozen-lockfile
   "${map_package_manager[@]}" build
 )

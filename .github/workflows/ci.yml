@@ -14,16 +14,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate the pattern registry
+      - name: Validate the registry
         run: node library/scripts/build-registry.ts --check
+      - name: Published versions must not change without a version bump
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin "$GITHUB_BASE_REF"
+          git worktree add "$RUNNER_TEMP/base" FETCH_HEAD
+          if [ -f "$RUNNER_TEMP/base/.map/taxonomy.yaml" ]; then
+            node "$RUNNER_TEMP/base/library/scripts/build-registry.ts" --out "$RUNNER_TEMP/published.json"
+            node library/scripts/build-registry.ts --check --previous "$RUNNER_TEMP/published.json"
+          fi
+      - name: Read and scan new linked skills
+        run: node library/scripts/links.ts --check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Validate MAP schemas and fixtures
         run: node library/scripts/validate-schemas.ts
+      - name: Check relative links in documentation
+        run: node scripts/check-links.ts
 
+  # Branch protection on main requires the checks `registry` and `sdk` by name.
   sdk:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: tooling
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -33,18 +46,25 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          cache-dependency-path: tooling/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm test
-      - name: Check the bundled registry snapshot
+      - run: pnpm test:coverage
+      # Adding a resource makes these files outdated. Contributors who work on the GitHub
+      # website cannot regenerate them, so this warns, and a release refuses them instead.
+      - name: Look for outdated generated files
         env:
           MAP_REPO: ${{ github.workspace }}
-        run: node packages/cli/scripts/sync-snapshot.ts --check
+        run: |
+          node packages/cli/scripts/sync-snapshot.ts --check || echo "::warning::The bundled registry snapshot is outdated. Run 'pnpm content' before the next CLI release."
+          node packages/cli/dist/map.js sync --check || echo "::warning::The generated agent files are outdated. Run 'pnpm content'."
+      - name: Look for outdated translations
+        run: node apps/registry/scripts/translations.ts || echo "::warning::Some translated pages are older than the English text."
+      - name: Check the generated command reference
+        run: node packages/cli/scripts/command-docs.ts --check
       - name: Test the GitHub installer
-        working-directory: .
         run: |
           MAP_INSTALL_DIR="$RUNNER_TEMP/map-bin" ./scripts/install.sh
           "$RUNNER_TEMP/map-bin/map" --version
@@ -65,12 +85,21 @@ jobs:
           $map sync --check
           $map add retrieval/chunking
           test -f .map/patterns/retrieval/chunking/prompt.md
+          $map verify
+          $map validate
           $map doctor
           node "$GITHUB_WORKSPACE/library/scripts/validate-schemas.ts" --check project-profile.schema.json detect.json
           node "$GITHUB_WORKSPACE/library/scripts/validate-schemas.ts" --check plan.schema.json plan.json
-      - name: Check generated agent files in this repository
-        working-directory: .
-        run: node tooling/packages/cli/dist/map.js sync --check
+      - name: Check this repository's workspace
+        run: |
+          node packages/cli/dist/map.js validate
+      - name: Start the registry server
+        env:
+          MAP_DATA_DIR: ${{ runner.temp }}/registry
+        run: |
+          node apps/registry/src/main.ts &
+          for attempt in $(seq 20); do curl -fsS http://127.0.0.1:4321/healthz && break; sleep 0.5; done
+          curl -fsS http://127.0.0.1:4321/healthz
 
   reference:
     runs-on: ubuntu-latest
@@ -85,9 +114,9 @@ jobs:
       - name: Run reference implementation tests
         run: |
           set -e
-          for test in $(find library/reference/python -name 'test_*.py'); do
+          for test in $(find .map/references -name 'test_*.py'); do
             (cd "$(dirname "$test")" && python -m unittest -v)
           done
-          for test in $(find library/reference/typescript -name '*.test.ts'); do
+          for test in $(find .map/references -name '*.test.ts'); do
             (cd "$(dirname "$test")" && node --test "$(basename "$test")")
           done

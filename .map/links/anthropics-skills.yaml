@@ -1,0 +1,31 @@
+repository: https://github.com/anthropics/skills
+skills:
+  - path: skills/frontend-design
+    category: engineering/frontend
+    tags: [design, ui]
+  - path: skills/webapp-testing
+    category: engineering/testing
+    tags: [playwright, browser]
+  - path: skills/mcp-builder
+    name: MCP Builder
+    category: ai/tool-calling
+    tags: [mcp]
+  - path: skills/skill-creator
+    category: ai/agents
+    tags: [skills, authoring]
+  - path: skills/pdf
+    name: PDF
+    category: documentation
+    tags: [pdf, files]
+  - path: skills/docx
+    name: Word Documents
+    category: documentation
+    tags: [word, files]
+  - path: skills/xlsx
+    name: Excel Spreadsheets
+    category: data/analytics
+    tags: [excel, files]
+  - path: skills/pptx
+    name: PowerPoint Presentations
+    category: documentation
+    tags: [powerpoint, files]

@@ -1,0 +1,130 @@
+# Subject categories for every MAP resource, and synonyms used by search.
+#
+# This file is the only definition. The CLI, registry, API, website, and MCP adapter read
+# it directly or through registry.json. To retire a category, set `replacedBy`; resources
+# that still use the old id are shown under the new one.
+version: 1
+categories:
+  - id: engineering
+    name: Software Engineering
+  - id: engineering/frontend
+    name: Frontend
+    aliases: [frontend, ui]
+  - id: engineering/backend
+    name: Backend
+    aliases: [backend, server]
+  - id: engineering/mobile
+    name: Mobile
+    aliases: [mobile, ios, android]
+  - id: engineering/desktop
+    name: Desktop
+    aliases: [desktop]
+  - id: engineering/systems
+    name: Systems Programming
+    aliases: [systems]
+  - id: engineering/architecture
+    name: Architecture
+    aliases: [architecture]
+  - id: engineering/testing
+    name: Testing
+    aliases: [testing]
+  - id: ai
+    name: Artificial Intelligence
+  - id: ai/retrieval
+    name: Retrieval
+    patternCategory: retrieval
+  - id: ai/memory
+    name: Memory
+    patternCategory: memory
+  - id: ai/agents
+    name: Agents
+    patternCategory: agents
+  - id: ai/security
+    name: Security
+    patternCategory: security
+    aliases: [ai security, llm security]
+  - id: ai/context
+    name: Context Management
+    patternCategory: context
+  - id: ai/evaluation
+    name: Evaluation
+    patternCategory: evaluation
+  - id: ai/performance
+    name: Performance
+    patternCategory: performance
+  - id: ai/routing
+    name: Routing
+    patternCategory: routing
+  - id: ai/tool-calling
+    name: Tool Calling
+    patternCategory: tool-calling
+    aliases: [function calling]
+  - id: ai/observability
+    name: Observability
+    patternCategory: observability
+  - id: ai/models
+    name: Model Integration
+    aliases: [models]
+  - id: ai/machine-learning
+    name: Machine Learning
+    aliases: [ml]
+  - id: security
+    name: Cybersecurity
+  - id: security/application
+    name: Application Security
+    aliases: [appsec]
+  - id: security/infrastructure
+    name: Infrastructure Security
+  - id: security/identity
+    name: Identity and Access
+    aliases: [iam]
+  - id: security/secure-development
+    name: Secure Development
+  - id: infrastructure
+    name: Infrastructure
+  - id: infrastructure/networking
+    name: Networking
+  - id: infrastructure/cloud
+    name: Cloud
+  - id: infrastructure/containers
+    name: Containers
+    aliases: [docker, kubernetes]
+  - id: infrastructure/operating-systems
+    name: Operating Systems
+  - id: infrastructure/virtualization
+    name: Virtualization
+  - id: data
+    name: Data
+  - id: data/databases
+    name: Databases
+  - id: data/engineering
+    name: Data Engineering
+  - id: data/analytics
+    name: Analytics
+  - id: automation
+    name: Automation
+  - id: automation/workflows
+    name: Workflows
+  - id: automation/ci-cd
+    name: CI/CD
+    aliases: [ci, cd]
+  - id: automation/integrations
+    name: Integrations
+  - id: research
+    name: Research
+  - id: design
+    name: Design
+  - id: business
+    name: Business
+  - id: documentation
+    name: Documentation
+    aliases: [docs, writing]
+synonyms:
+  - terms: [rag, retrieval augmented generation, retrieval-augmented generation]
+  - terms: [llm, language model, large language model]
+  - terms: [eval, evaluation, benchmark]
+  - terms: [prompt injection, jailbreak]
+  - terms: [k8s, kubernetes]
+  - terms: [js, javascript]
+  - terms: [ts, typescript]
+  - terms: [py, python]

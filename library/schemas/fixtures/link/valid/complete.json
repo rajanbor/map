@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/acme/agent-skills",
+  "skills": [
+    {
+      "path": "skills/code-review",
+      "category": "engineering/testing",
+      "tags": [
+        "review",
+        "pull requests"
+      ],
+      "name": "Code Review"
+    },
+    {
+      "path": ".",
+      "category": "documentation"
+    }
+  ]
+}

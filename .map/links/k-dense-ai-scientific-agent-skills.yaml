@@ -1,0 +1,5 @@
+repository: https://github.com/K-Dense-AI/scientific-agent-skills
+skills:
+  - path: skills/exploratory-data-analysis
+    category: data/analytics
+    tags: [science, eda]

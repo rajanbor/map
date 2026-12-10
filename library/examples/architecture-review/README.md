@@ -44,7 +44,7 @@ what you rejected.
 | Question | Typical MAP decision |
 |----------|----------------------|
 | Ground answers in our data? | RAG vs fine-tuning vs long-context |
-| How to prepare documents? | [Chunking](../../patterns/retrieval/chunking/) strategy |
+| How to prepare documents? | [Chunking](../../../.map/patterns/retrieval/chunking/) strategy |
 | How to keep data separate? | Tenant Isolation, Metadata Filtering |
 | Can the AI act? | Tool Calling + Least-Privilege + (maybe) Human Approval |
 | Is it fast/cheap enough? | Caching, Routing, Streaming |
@@ -59,7 +59,7 @@ are prerequisites for others; some conflict). Browse by category in the
 
 ### 5. Implementation, then evaluation
 
-Build the smallest version, then measure against a [Golden Dataset](../../patterns/evaluation/).
+Build the smallest version, then measure against a [Golden Dataset](../../../.map/patterns/evaluation/).
 Let the evaluation feed back into the decisions — architecture is a loop, not a line.
 
 ## A worked mini-example
@@ -70,7 +70,7 @@ Let the evaluation feed back into the decisions — architecture is a loop, not 
 **Decisions:**
 
 1. *Ground in wikis?* → **RAG** (daily changes rule out fine-tuning).
-2. *Prepare docs?* → **[Chunking](../../patterns/retrieval/chunking/)** (structure-aware, headings preserved).
+2. *Prepare docs?* → **[Chunking](../../../.map/patterns/retrieval/chunking/)** (structure-aware, headings preserved).
 3. *Match quality?* → **Hybrid Search** (+ Reranking only if needed).
 4. *Trust?* → **Citation Grounding**.
 5. *Cost/latency?* → **Semantic Cache** + **Streaming**; **Model Routing** (small model

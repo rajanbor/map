@@ -1,0 +1,13 @@
+type: reference
+name: Chunking in Python
+description: Fixed-size, recursive, and structure-aware chunking in plain Python, with no dependencies.
+version: 1.0.0
+author:
+  type: name
+  name: Missing AI Patterns
+license: MIT
+categories: [ai/retrieval]
+tags: [python, rag]
+related: [pattern/retrieval/chunking]
+created: 2026-07-01
+updated: 2026-12-09

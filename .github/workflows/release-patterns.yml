@@ -29,9 +29,19 @@ jobs:
           node-version: 22
       - name: Build registry artifact
         if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           node library/scripts/validate-schemas.ts
-          node library/scripts/build-registry.ts --out library/dist/registry.json
+          # Earlier versions stay available, and a changed version without a bump fails.
+          mkdir -p previous
+          gh release list --limit 100 --json tagName --jq '.[].tagName | select(startswith("v"))' > tags
+          if [ -s tags ]; then
+            gh release download "$(head -n 1 tags)" --pattern registry.json --dir previous
+            node library/scripts/build-registry.ts --out library/dist/registry.json --previous previous/registry.json
+          else
+            node library/scripts/build-registry.ts --out library/dist/registry.json
+          fi
       - name: Create release
         if: steps.check.outputs.exists == 'false'
         env:

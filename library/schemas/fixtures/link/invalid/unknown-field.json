@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/acme/agent-skills",
+  "skills": [
+    {
+      "path": "skills/code-review",
+      "category": "engineering/testing",
+      "license": "MIT"
+    }
+  ]
+}

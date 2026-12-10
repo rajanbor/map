@@ -1,0 +1,29 @@
+{
+  "name": "@missing-ai-patterns/workspace",
+  "private": true,
+  "packageManager": "pnpm@10.11.0",
+  "description": "Missing AI Patterns: registry, CLI, MCP adapter, and shared packages.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:coverage": "pnpm -r test:coverage",
+    "lint": "eslint .",
+    "map": "pnpm --filter @missing-ai-patterns/cli map",
+    "content": "pnpm build && MAP_REPO=. node packages/cli/scripts/sync-snapshot.ts && node packages/cli/dist/map.js sync",
+    "links": "node library/scripts/links.ts",
+    "registry": "pnpm --filter @missing-ai-patterns/registry-server dev",
+    "docs:cli": "node packages/cli/scripts/command-docs.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.70.0"
+  }
+}

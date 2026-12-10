@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rajanbor/map/main/library/schemas/map-lock.schema.json",
+  "title": "MAP resource lockfile",
+  "description": "Contract for .map/map.lock: registry resources pinned to a version and content digest.",
+  "type": "object",
+  "required": [
+    "lockfileVersion",
+    "resources"
+  ],
+  "properties": {
+    "lockfileVersion": {
+      "const": 1
+    },
+    "resources": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?$": {
+          "type": "object",
+          "required": [
+            "version",
+            "integrity",
+            "registry",
+            "dependencies",
+            "files",
+            "approvals"
+          ],
+          "properties": {
+            "version": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+            },
+            "integrity": {
+              "type": "string",
+              "pattern": "^sha256-[0-9a-f]{64}$"
+            },
+            "registry": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requested": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dependencies": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+              },
+              "uniqueItems": true
+            },
+            "files": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+              },
+              "uniqueItems": true
+            },
+            "approvals": {
+              "type": "object",
+              "required": [
+                "scripts",
+                "risky"
+              ],
+              "properties": {
+                "scripts": {
+                  "type": "boolean"
+                },
+                "risky": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

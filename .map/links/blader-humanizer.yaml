@@ -1,0 +1,5 @@
+repository: https://github.com/blader/humanizer
+skills:
+  - path: .
+    category: documentation
+    tags: [writing]

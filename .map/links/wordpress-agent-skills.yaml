@@ -1,0 +1,10 @@
+repository: https://github.com/WordPress/agent-skills
+skills:
+  - path: skills/wp-block-development
+    name: WordPress Block Development
+    category: engineering/frontend
+    tags: [wordpress, gutenberg]
+  - path: skills/wp-plugin-development
+    name: WordPress Plugin Development
+    category: engineering/backend
+    tags: [wordpress, php]

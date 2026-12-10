@@ -7,31 +7,33 @@
 
 The **registry** is the machine-readable form of the MAP catalog: one JSON artifact,
 `registry.json`, compiled from this repository's content and published with every
-release. Tools — the [MAP CLI](https://github.com/rajanbor/map/tree/main/tooling), the future
-website, AI agents — consume the registry, never the Markdown directly. The Markdown
+release. Tools — the [MAP CLI](https://github.com/rajanbor/map/tree/main/packages/cli), the website,
+AI agents — consume the registry, never the Markdown directly. The Markdown
 stays the human source of truth; the registry is its build output.
 
 ## Where it comes from
 
-`scripts/build-registry.ts` merges two sources:
+`library/scripts/build-registry.ts` merges two sources:
 
-1. **`ROADMAP.md`** — the target catalog. Every listed pattern becomes an entry with
-   its status (`planned`, `in-progress`, `published`).
-2. **`patterns/<category>/<slug>/pattern.yaml`** — written patterns. These override
-   the roadmap entry and contribute summary, maturity, MAP Score, guidance lists,
-   cross-references, and embedded files. An entry found on disk is always `published`.
-
-Build and validate locally:
+1. **`library/ROADMAP.md`**, the target catalog. Every listed pattern becomes an entry in
+   `patterns` with its status (`planned`, `in-progress`, `published`).
+2. **`.map/`**, the written resources of every type. Each one becomes a release. A written
+   pattern also replaces its roadmap entry.
 
 ```bash
-node scripts/build-registry.ts            # writes dist/registry.json
-node scripts/build-registry.ts --check    # validate only (what CI runs)
+node library/scripts/build-registry.ts
 ```
 
-The build **fails** on: a roadmap that yields no entries, a `pattern.yaml` whose
-`category` disagrees with its directory, an incomplete or out-of-range MAP Score, or a
-`related:` id that doesn't resolve in the catalog. CI runs `--check` on every PR, so
-content errors are caught at review time instead of inside a consumer.
+```bash
+node library/scripts/build-registry.ts --check
+```
+
+The build fails if a resource is invalid or lacks a version, license, or category, if a
+`related` id does not resolve, or, with `--previous <registry.json>`, if the content of a
+published version changed. CI runs `--check` on every pull request.
+
+The [registry server](../../../docs/registry/hosting.md) produces the same document at
+`/registry.json`, with community resources and without file content.
 
 ## Where it is published
 
@@ -95,6 +97,21 @@ https://github.com/rajanbor/map/releases/download/v0.4.0/registry.json
 }
 ```
 
+### Resource fields
+
+These optional fields were added to schema version 1. Consumers that read only `patterns`
+are not affected.
+
+| Field | Contents |
+|---|---|
+| `releases` | Published versions of every resource type: reference, version, digest, author, manifest, and files. A server leaves out `files`. A linked skill (`origin: "linked"`) has `link` instead: the repository, commit, path, and digest of every file. See [link files](../schemas/link.md). |
+| `taxonomy` | Categories and search synonyms from `.map/taxonomy.yaml` |
+| `verifications` | [Signed verification records](../schemas/verification-record.md) |
+| `revocations` | Withdrawn versions, with the reason and date |
+
+A consumer must compare downloaded files with the release digest, and must treat a
+resource as verified only after checking the record's signature against a trusted key.
+
 ## Compatibility rules
 
 - **Within `schemaVersion: 1`, changes are additive only.** New optional fields may
@@ -111,5 +128,6 @@ https://github.com/rajanbor/map/releases/download/v0.4.0/registry.json
 | Consumer | How |
 |----------|-----|
 | MAP CLI | Ships a snapshot of `registry.json` bundled at build time; `map update` refreshes from the latest-release URL; `MAP_REGISTRY` (path or URL) overrides both — which is also how you develop against a local map checkout (`MAP_REGISTRY=…/map/dist/registry.json`). |
-| Website (future) | Reads the registry at build time to render the catalog. |
-| Agents / scripts | Fetch the URL above; `map patterns --json` is a convenience view of the same data. |
+| Registry website | Builds its index from the same release files. |
+| MCP server | Reads the registry that the CLI has cached. |
+| Agents / scripts | Fetch the URL above; `map list --json` is a convenience view of the same data. |

@@ -1,0 +1,5 @@
+repository: https://github.com/pbakaus/impeccable
+skills:
+  - path: plugin/skills/impeccable
+    category: design
+    tags: [ui, critique]

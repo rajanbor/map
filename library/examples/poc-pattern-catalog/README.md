@@ -22,7 +22,7 @@ line, so you can compare candidates at a glance. `--json` is meant for scripts
 and AI agents. `map show <id>` gives the decision view of one pattern, and
 `map add <id>` copies its prompt/acceptance files into your project.
 
-The CLI lives under [`tooling/`](../../../tooling/) in this repository.
+The CLI lives under [`packages/cli`](../../../packages/) in this repository.
 
 ## 2. Programmatic: the registry
 

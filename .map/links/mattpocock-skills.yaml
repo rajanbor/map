@@ -1,0 +1,5 @@
+repository: https://github.com/mattpocock/skills
+skills:
+  - path: skills/productivity/grilling
+    category: engineering/architecture
+    tags: [requirements, interview]

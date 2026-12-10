@@ -1,16 +1,28 @@
-# MAP documentation
+# Introduction
+
+MAP (Missing AI Patterns) is an open collection of reusable resources for AI tools, and
+the tools to find, check, install, and share them.
+
+A **resource** is a directory or Markdown file with a little metadata. There are nine
+types: skills, patterns, workflows, knowledge, tools, policies, evaluations,
+specifications, and reference implementations. All types share
+[one format](resources.md).
+
+| Part | What it does |
+|---|---|
+| [`.map/`](map-directory.md) | Holds the resources and knowledge of one project. It is the source of truth. |
+| [`map` CLI](cli.md) | Installs, validates, and updates resources, and writes instruction files for coding agents. |
+| Registry | The website and [API](registry/api.md) for searching and publishing resources. |
+| [MCP server](integrations/mcp.md) | Lets an AI client search and read resources. Read-only. |
 
 ## Start here
 
-- [Getting started](getting-started.md)
-- [Project structure](project-structure.md)
-- [Vision](project/VISION.md), [product specification](project/PRODUCT_SPEC.md), and
-  [MVP scope](project/MVP.md)
-- [Architecture overview](architecture/README.md)
-- [Machine-readable specifications](specifications/)
-- [Phase 0 repository audit](project/CURRENT_STATE.md)
-- [MVP implementation report](project/MVP_IMPLEMENTATION_REPORT.md)
+- [Install the CLI and set up a project](getting-started.md)
+- [Publish a resource](registry/publishing.md)
+- [Understand what "verified" means](trust/verification.md)
 
-Reusable AI engineering content lives in the [pattern library](../library/README.md).
-Architecture decisions for MAP itself live in [`.map/decisions`](../.map/decisions/).
+## Reference
 
+- [JSON Schemas and their guides](../library/docs/schemas/README.md)
+- [Pattern library guide](../library/README.md)
+- [Architecture decisions](../.map/decisions/README.md)

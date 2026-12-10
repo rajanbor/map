@@ -31,7 +31,7 @@ solidify before the catalog scales.
 
 Getting the right context in front of the model.
 
-- ✅ [Chunking](patterns/retrieval/chunking/)
+- ✅ [Chunking](../.map/patterns/retrieval/chunking/)
 - ⬜ Parent-Child (Small-to-Big) Retrieval
 - ⬜ Hybrid Search (dense + sparse)
 - ⬜ Metadata Filtering
@@ -51,7 +51,7 @@ Getting the right context in front of the model.
 
 Persisting and recalling state across turns and sessions.
 
-- ✅ [Conversation (Buffer) Memory](patterns/memory/conversation-memory/)
+- ✅ [Conversation (Buffer) Memory](../.map/patterns/memory/conversation-memory/)
 - ⬜ Sliding-Window Memory
 - ⬜ Summary Memory
 - ⬜ Long-Term Memory
@@ -73,7 +73,7 @@ Planning, acting, reflecting, and coordinating.
 - ⬜ Reflection / Self-Critique
 - ⬜ Human-in-the-Loop Approval
 - ⬜ Multi-Agent Collaboration
-- ✅ [Orchestrator–Worker](patterns/agents/orchestrator-worker/)
+- ✅ [Orchestrator–Worker](../.map/patterns/agents/orchestrator-worker/)
 - ⬜ Supervisor / Router Agent
 - ⬜ Tool Budget
 - ⬜ Retry / Self-Healing
@@ -84,7 +84,7 @@ Planning, acting, reflecting, and coordinating.
 
 Defending against injection, leakage, and abuse.
 
-- ✅ [Prompt Injection Defense](patterns/security/prompt-injection-defense/)
+- ✅ [Prompt Injection Defense](../.map/patterns/security/prompt-injection-defense/)
 - ⬜ Secret Isolation
 - ⬜ Tenant Isolation
 - ⬜ PII Redaction
@@ -113,7 +113,7 @@ Budgeting and shaping the context window.
 Measuring quality, regressions, and hallucination.
 
 - ⬜ Golden Dataset
-- ✅ [LLM-as-Judge](patterns/evaluation/llm-as-judge/)
+- ✅ [LLM-as-Judge](../.map/patterns/evaluation/llm-as-judge/)
 - ⬜ Regression Testing
 - ⬜ Hallucination Detection
 - ⬜ Rubric Scoring
@@ -198,4 +198,4 @@ Under consideration as the catalog matures — open a Discussion to shape these:
 ---
 
 *Suggest a pattern:* open a **New Pattern** issue. *Reshape the roadmap:* start a
-**Discussion**. See [CONTRIBUTING.md](CONTRIBUTING.md).
+**Discussion**. See [CONTRIBUTING.md](../CONTRIBUTING.md).

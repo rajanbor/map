@@ -1,0 +1,5 @@
+repository: https://github.com/neondatabase/agent-skills
+skills:
+  - path: skills/neon-postgres
+    category: data/databases
+    tags: [postgres, serverless]

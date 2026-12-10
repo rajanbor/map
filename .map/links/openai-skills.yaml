@@ -1,0 +1,9 @@
+repository: https://github.com/openai/skills
+skills:
+  - path: skills/.curated/gh-fix-ci
+    name: Fix GitHub CI
+    category: automation/ci-cd
+    tags: [github, actions]
+  - path: skills/.curated/security-threat-model
+    category: security/application
+    tags: [threat, modeling]

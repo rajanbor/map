@@ -2,7 +2,7 @@
 
 Structured metadata is normatively validated by
 [`pattern.schema.json`](../schemas/pattern.schema.json) and documented in the
-[Pattern Schema v1 guide](../../docs/specifications/PATTERN_SCHEMA.md).
+[Pattern Schema v1 guide](schemas/pattern.md).
 
 MAP patterns are meant to be consumed by **humans, tools, and AI coding agents**. To make
 that possible without rewriting anything, each pattern folder can hold a small, predictable
@@ -29,12 +29,12 @@ patterns/<category>/<pattern>/
 
 | File | Audience | Purpose |
 |------|----------|---------|
-| `README.md` | Humans | The pattern article, following the [template](../patterns/_template/PATTERN_TEMPLATE.md) and [pattern anatomy](pattern-anatomy.md). **Required.** |
+| `README.md` | Humans | The pattern article, following the [template](../templates/PATTERN_TEMPLATE.md) and [pattern anatomy](pattern-anatomy.md). **Required.** |
 | `pattern.yaml` | Tools, CLI, website, agents | Structured metadata: id, category, [MAP Score](specs/map-score.md), when to use / not, related patterns, references. |
 | `prompt.md` | AI coding agents | A copy-pasteable prompt (Claude Code / Cursor / Gemini CLI) to implement the pattern correctly in an existing project. Based on [templates/prompt.md](../templates/prompt.md). |
 | `acceptance.md` | Humans & agents | A checklist to verify an implementation. Based on [templates/acceptance.md](../templates/acceptance.md). |
 | `diagram.mmd` | Everyone | The architecture diagram as Mermaid source, so tools can render it independently of the README. |
-| `reference/` | Humans & agents | Minimal runnable implementations, mirrored under the repo's [reference/](../reference/) too. |
+| `reference/` | Humans & agents | Minimal runnable implementations, mirrored under the repo's [reference/](../../.map/references/) too. |
 
 ## Principles
 
@@ -70,5 +70,5 @@ files: [README.md, pattern.yaml, prompt.md, acceptance.md, diagram.mmd]
 ```
 
 A formal schema will follow once a second pattern adopts the contract. See
-[patterns/retrieval/chunking/](../patterns/retrieval/chunking/) for the first complete
+[patterns/retrieval/chunking/](../../.map/patterns/retrieval/chunking/) for the first complete
 example.

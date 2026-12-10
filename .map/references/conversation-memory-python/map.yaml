@@ -1,0 +1,13 @@
+type: reference
+name: Conversation memory in Python
+description: A token-budgeted message buffer with a rule-based eviction policy that can be observed.
+version: 1.0.0
+author:
+  type: name
+  name: Missing AI Patterns
+license: MIT
+categories: [ai/memory]
+tags: [python, chat, context-window]
+related: [pattern/memory/conversation-memory]
+created: 2026-07-12
+updated: 2026-12-09

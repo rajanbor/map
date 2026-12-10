@@ -1,0 +1,36 @@
+{
+  "name": "@missing-ai-patterns/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only MCP server for MAP resources (experimental).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "map-mcp": "./dist/map-mcp.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@missing-ai-patterns/cli": "workspace:^",
+    "@missing-ai-patterns/core": "workspace:^",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.2",
+    "@vitest/coverage-v8": "^4.1.11",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

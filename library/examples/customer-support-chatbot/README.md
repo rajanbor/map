@@ -34,7 +34,7 @@ wrong answers that erode trust or create liability.
 | Decision | Choice | Why |
 |----------|--------|-----|
 | Ground answers in docs | **RAG** (retrieval, not fine-tuning) | Docs change weekly; retrieval reflects updates instantly, fine-tuning can't |
-| Prepare docs for retrieval | [**Chunking**](../../patterns/retrieval/chunking/) | Precise, citable retrieval of the right passage |
+| Prepare docs for retrieval | [**Chunking**](../../../.map/patterns/retrieval/chunking/) | Precise, citable retrieval of the right passage |
 | Improve match quality | **Hybrid Search** + **Reranking** | Keyword + semantic catches exact terms and paraphrases; rerank lifts the best passage |
 | Trust & citations | **Citation Grounding** | Force answers to cite retrieved chunks; refuse when unsupported |
 | Latency & cost | **Semantic Cache** + **Streaming** | Cache repeated questions; stream tokens for perceived speed |
@@ -42,10 +42,10 @@ wrong answers that erode trust or create liability.
 
 ## Selected MAP patterns
 
-- [Chunking](../../patterns/retrieval/chunking/) *(published)* — split docs into retrievable units.
-- **RAG**, **Hybrid Search**, **Reranking**, **Semantic Cache** — see [Retrieval](../../patterns/retrieval/).
-- **Citation Grounding**, **Prompt Injection Defense** — see [Security](../../patterns/security/).
-- **Streaming** — see [Performance](../../patterns/performance/).
+- [Chunking](../../../.map/patterns/retrieval/chunking/) *(published)* — split docs into retrievable units.
+- **RAG**, **Hybrid Search**, **Reranking**, **Semantic Cache** — see [Retrieval](../../../.map/patterns/retrieval/).
+- **Citation Grounding**, **Prompt Injection Defense** — see [Security](../../../.map/patterns/security/).
+- **Streaming** — see [Performance](../../../.map/patterns/performance/).
 
 ## Rejected alternatives
 

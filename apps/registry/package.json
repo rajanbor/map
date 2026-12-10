@@ -1,0 +1,34 @@
+{
+  "name": "@missing-ai-patterns/registry-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MAP registry: website, API, submissions, votes, and moderation.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env src/main.ts",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env src/main.ts",
+    "build:vercel": "node scripts/build-vercel.ts",
+    "keygen": "node src/keygen.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@missing-ai-patterns/core": "workspace:^",
+    "markdown-it": "^15.0.3"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^22.20.2",
+    "@vitest/coverage-v8": "^4.1.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

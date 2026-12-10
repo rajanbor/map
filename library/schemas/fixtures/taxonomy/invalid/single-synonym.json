@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "ai",
+      "name": "AI"
+    }
+  ],
+  "synonyms": [
+    {
+      "terms": [
+        "llm"
+      ]
+    }
+  ]
+}

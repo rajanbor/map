@@ -1,0 +1,21 @@
+{
+  "lockfileVersion": 1,
+  "resources": {
+    "pattern/retrieval/chunking": {
+      "version": "1.2.0",
+      "registry": "https://github.com/rajanbor/map",
+      "requested": "^1.0.0",
+      "dependencies": [
+        "knowledge/ai-engineering-glossary"
+      ],
+      "files": [
+        "README.md",
+        "map.yaml"
+      ],
+      "approvals": {
+        "scripts": false,
+        "risky": false
+      }
+    }
+  }
+}

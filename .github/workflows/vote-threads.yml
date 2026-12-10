@@ -1,0 +1,27 @@
+name: Vote threads
+
+# Opens voting for new resources. Votes are 👍 reactions on the issues this creates.
+on:
+  push:
+    branches: [main]
+    paths: [".map/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vote-threads
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node apps/registry/scripts/vote-threads.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

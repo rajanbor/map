@@ -12,7 +12,8 @@
     "exclude": ["**/node_modules/**","**/dist/**","**/.map/**"]
   },
   "registry": {
-    "source": "default"
+    "source": "default",
+    "role": "publisher"
   },
   "tools": {
     "tokenOptimizer": {
@@ -21,7 +22,7 @@
       "exclude": ["reports/**", "cache/**"]
     }
   },
-  "sources": ["**/*.md"],
+  "sources": ["README.md", "agents/operating-principles.md", "architecture/README.md", "decisions/README.md"],
   "targets": {
     "claude": { "output": "CLAUDE.md" },
     "agents": { "output": "AGENTS.md" },

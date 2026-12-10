@@ -1,0 +1,5 @@
+repository: https://github.com/antfu/skills
+skills:
+  - path: skills/vitest
+    category: engineering/testing
+    tags: [vitest, typescript]

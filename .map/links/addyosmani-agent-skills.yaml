@@ -1,0 +1,6 @@
+repository: https://github.com/addyosmani/agent-skills
+skills:
+  - path: skills/documentation-and-adrs
+    name: Documentation and ADRs
+    category: documentation
+    tags: [adr]

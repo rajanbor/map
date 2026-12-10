@@ -1,0 +1,8 @@
+repository: https://github.com/expo/skills
+skills:
+  - path: plugins/expo/skills/expo-native-ui
+    category: engineering/mobile
+    tags: [expo, react-native]
+  - path: plugins/expo/skills/expo-upgrade
+    category: engineering/mobile
+    tags: [expo, migration]

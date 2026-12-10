@@ -1,0 +1,6 @@
+repository: https://github.com/emilkowalski/skills
+skills:
+  - path: skills/emil-design-eng
+    name: Design Engineering
+    category: design
+    tags: [animation, ui]

@@ -4,9 +4,18 @@
   "title": "MAP project manifest",
   "description": "Configuration contract for .map/map.config.json.",
   "type": "object",
-  "required": ["version", "project", "analysis", "registry"],
+  "required": [
+    "version",
+    "project",
+    "analysis",
+    "registry"
+  ],
   "properties": {
-    "version": { "type": "integer", "minimum": 2, "maximum": 3 },
+    "version": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4
+    },
     "specVersion": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+$",
@@ -14,9 +23,17 @@
     },
     "project": {
       "type": "object",
-      "required": ["name", "createdAt", "languages"],
+      "required": [
+        "name",
+        "createdAt",
+        "languages"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1, "pattern": ".*\\S.*" },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
@@ -24,62 +41,118 @@
         },
         "languages": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true,
           "default": []
         }
       },
-      "patternProperties": { "^x-[a-z0-9][a-z0-9-]*$": true },
+      "patternProperties": {
+        "^x-[a-z0-9][a-z0-9-]*$": true
+      },
       "additionalProperties": false
     },
     "analysis": {
       "type": "object",
-      "required": ["analyzers", "include", "exclude"],
+      "required": [
+        "analyzers",
+        "include",
+        "exclude"
+      ],
       "properties": {
         "analyzers": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true,
           "default": []
         },
         "include": {
           "type": "array",
-          "items": { "$ref": "#/$defs/relativePath" },
+          "items": {
+            "$ref": "#/$defs/relativePath"
+          },
           "uniqueItems": true,
           "default": []
         },
         "exclude": {
           "type": "array",
-          "items": { "$ref": "#/$defs/relativePath" },
+          "items": {
+            "$ref": "#/$defs/relativePath"
+          },
           "uniqueItems": true,
           "default": []
         }
       },
-      "patternProperties": { "^x-[a-z0-9][a-z0-9-]*$": true },
+      "patternProperties": {
+        "^x-[a-z0-9][a-z0-9-]*$": true
+      },
       "additionalProperties": false
     },
     "registry": {
       "type": "object",
-      "required": ["source"],
+      "required": [
+        "source"
+      ],
       "properties": {
-        "source": { "type": "string", "minLength": 1, "pattern": ".*\\S.*", "default": "default" }
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": ".*\\S.*",
+          "default": "default"
+        },
+        "role": {
+          "enum": [
+            "consumer",
+            "publisher"
+          ],
+          "default": "consumer",
+          "description": "Only a publisher workspace can be built into a registry."
+        },
+        "trustedKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ed25519:[A-Za-z0-9_-]{43}$"
+          },
+          "uniqueItems": true,
+          "description": "Registry keys whose verification records this project accepts."
+        },
+        "api": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "Registry server used by map publish and to download releases."
+        }
       },
-      "patternProperties": { "^x-[a-z0-9][a-z0-9-]*$": true },
+      "patternProperties": {
+        "^x-[a-z0-9][a-z0-9-]*$": true
+      },
       "additionalProperties": false
     },
     "packs": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
           "name": {
             "type": "string",
             "pattern": "^@[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$"
           },
-          "version": { "type": "string", "minLength": 1 }
+          "version": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "patternProperties": { "^x-[a-z0-9][a-z0-9-]*$": true },
+        "patternProperties": {
+          "^x-[a-z0-9][a-z0-9-]*$": true
+        },
         "additionalProperties": false
       },
       "uniqueItems": true,
@@ -91,31 +164,46 @@
         "tokenOptimizer": {
           "type": "object",
           "properties": {
-            "budget": { "type": "integer", "minimum": 1 },
+            "budget": {
+              "type": "integer",
+              "minimum": 1
+            },
             "include": {
               "type": "array",
-              "items": { "$ref": "#/$defs/relativePath" },
+              "items": {
+                "$ref": "#/$defs/relativePath"
+              },
               "uniqueItems": true
             },
             "exclude": {
               "type": "array",
-              "items": { "$ref": "#/$defs/relativePath" },
+              "items": {
+                "$ref": "#/$defs/relativePath"
+              },
               "uniqueItems": true
             }
           },
-          "patternProperties": { "^x-[a-z0-9][a-z0-9-]*$": true },
+          "patternProperties": {
+            "^x-[a-z0-9][a-z0-9-]*$": true
+          },
           "additionalProperties": false
         }
       },
-      "patternProperties": { "^x-[a-z0-9][a-z0-9-]*$": true },
+      "patternProperties": {
+        "^x-[a-z0-9][a-z0-9-]*$": true
+      },
       "additionalProperties": false
     },
     "sources": {
       "type": "array",
-      "items": { "$ref": "#/$defs/relativePath" },
+      "items": {
+        "$ref": "#/$defs/relativePath"
+      },
       "minItems": 1,
       "uniqueItems": true,
-      "default": ["**/*.md"]
+      "default": [
+        "**/*.md"
+      ]
     },
     "targets": {
       "type": "object",
@@ -123,17 +211,62 @@
       "patternProperties": {
         "^[a-z][a-z0-9-]*$": {
           "type": "object",
-          "required": ["output"],
+          "required": [
+            "output"
+          ],
           "properties": {
-            "output": { "$ref": "#/$defs/relativePath" },
+            "output": {
+              "$ref": "#/$defs/relativePath"
+            },
             "adapter": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9-]*$"
             }
           },
-          "patternProperties": { "^x-[a-z0-9][a-z0-9-]*$": true },
+          "patternProperties": {
+            "^x-[a-z0-9][a-z0-9-]*$": true
+          },
           "additionalProperties": false
         }
+      },
+      "additionalProperties": false
+    },
+    "agents": {
+      "description": "Coding agents this project is configured for. Added in version 4.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "claude",
+          "codex",
+          "cursor",
+          "copilot",
+          "gemini"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "profiles": {
+      "description": "Development profiles applied by map init --profile. Added in version 4.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "uniqueItems": true
+    },
+    "skills": {
+      "description": "Agent Skills sources. Added in version 4; absent means the built-in default source.",
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skillSource"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9][a-z0-9-]*$": true
       },
       "additionalProperties": false
     }
@@ -143,6 +276,71 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "skillSource": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "type": {
+          "enum": [
+            "git",
+            "local"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^(?:https://\\S+|ssh://\\S+|git@[\\w.-]+:\\S+|file:///\\S+|/\\S*)$"
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^(?!-)(?!.*\\.\\.)[A-Za-z0-9._/-]{1,200}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "git"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "url"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "local"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path"
+            ]
+          }
+        }
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9][a-z0-9-]*$": true
+      },
+      "additionalProperties": false
+    },
     "relativePath": {
       "type": "string",
       "minLength": 1,

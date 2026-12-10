@@ -1,0 +1,5 @@
+repository: https://github.com/cloudflare/skills
+skills:
+  - path: skills/workers-best-practices
+    category: infrastructure/cloud
+    tags: [cloudflare, workers]

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rajanbor/map/main/library/schemas/link.schema.json",
+  "title": "MAP link file v1",
+  "description": "Skills of one public GitHub repository that the registry lists without copying them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["repository", "skills"],
+  "properties": {
+    "repository": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$",
+      "description": "Address of the author's repository, without a branch or path."
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "category"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "description": "Directory with SKILL.md, or \".\" for the top of the repository." },
+          "category": { "type": "string", "minLength": 1, "description": "Category id from .map/taxonomy.yaml." },
+          "tags": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9 .+#-]*$" } },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Title on the website. Defaults to the title or name in SKILL.md." }
+        }
+      }
+    }
+  }
+}

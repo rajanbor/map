@@ -40,10 +40,10 @@ engineers to ignore it. Signal-to-noise is everything.
 
 ## Selected MAP patterns
 
-- **Tool Calling**, **Tool Result Validation**, **Tool Budget** — see [Tool Calling](../../patterns/tool-calling/).
-- **Context Retrieval / Metadata Filtering** — see [Retrieval](../../patterns/retrieval/).
-- **Reflection / Self-Critique**, **ReAct** — see [Agents](../../patterns/agents/).
-- **Golden Dataset**, **LLM-as-Judge**, **Hallucination Detection** — see [Evaluation](../../patterns/evaluation/).
+- **Tool Calling**, **Tool Result Validation**, **Tool Budget** — see [Tool Calling](../../../.map/patterns/tool-calling/).
+- **Context Retrieval / Metadata Filtering** — see [Retrieval](../../../.map/patterns/retrieval/).
+- **Reflection / Self-Critique**, **ReAct** — see [Agents](../../../.map/patterns/agents/).
+- **Golden Dataset**, **LLM-as-Judge**, **Hallucination Detection** — see [Evaluation](../../../.map/patterns/evaluation/).
 
 ## Why these patterns
 

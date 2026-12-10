@@ -1,0 +1,13 @@
+type: reference
+name: Prompt injection defense in Python
+description: Quarantine for untrusted input and egress screening for output, the two cheapest defense layers.
+version: 1.0.0
+author:
+  type: name
+  name: Missing AI Patterns
+license: MIT
+categories: [ai/security]
+tags: [python, prompt-injection, guardrails]
+related: [pattern/security/prompt-injection-defense]
+created: 2026-07-12
+updated: 2026-12-09

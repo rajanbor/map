@@ -1,0 +1,11 @@
+repository: https://github.com/trailofbits/skills
+skills:
+  - path: plugins/agentic-actions-auditor/skills/agentic-actions-auditor
+    category: security/secure-development
+    tags: [github, actions, audit]
+  - path: plugins/differential-review/skills/differential-review
+    category: security/secure-development
+    tags: [code, review, audit]
+  - path: plugins/modern-python/skills/modern-python
+    category: engineering/backend
+    tags: [python, uv]

@@ -1,0 +1,8 @@
+repository: https://github.com/addyosmani/web-quality-skills
+skills:
+  - path: skills/accessibility
+    category: engineering/frontend
+    tags: [accessibility, wcag]
+  - path: skills/core-web-vitals
+    category: engineering/frontend
+    tags: [performance]

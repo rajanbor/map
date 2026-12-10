@@ -6,10 +6,10 @@
 import { readFile } from "node:fs/promises";
 import { join, posix } from "node:path";
 import type { Value } from "./html.ts";
-import { html, icon, isIcon } from "./html.ts";
+import { Html, html, icon, isIcon } from "./html.ts";
 import type { Locale, Translate } from "./i18n.ts";
 import { renderMarkdown } from "./markdown.ts";
-import { REPOSITORY_URL, breadcrumbs } from "./pages/layout.ts";
+import { REPOSITORY_URL, area, breadcrumbs } from "./pages/layout.ts";
 import type { TranslationIndex } from "./translations.ts";
 import { digestOf } from "./translations.ts";
 
@@ -25,6 +25,9 @@ interface Nav {
 }
 
 export const docsUrl = (slug: string): string => `/docs${slug === "" ? "" : `/${slug}`}`;
+
+/** Shows the main categories in a table with the colors of the website. */
+const colored = (content: Html): Html => new Html(content.text.replace(/<td><code>([a-z-]+)<\/code>/g, (_, id: string) => html`<td><code ${area(id)}>${id}</code>`.text));
 
 export class Docs {
   private readonly nav: Nav;
@@ -84,7 +87,7 @@ export class Docs {
     const previous = pages[index - 1];
     const next = pages[index + 1];
     const side = html`<nav class="categories" aria-label="${t("Documentation")}"><div class="tree" data-tree>${this.nav.sections.map((entry) => html`<section class="branch${entry === section && " open"}"><h2><button type="button" aria-expanded="${entry === section ? "true" : "false"}">${heading(entry)}</button></h2><div class="fold"><ul>${entry.pages.map((page) => html`<li><a href="${docsUrl(page.slug)}"${page === current && html` aria-current="page"`}>${isIcon(page.icon) && icon(page.icon)}<span>${title(page)}</span></a></li>`)}</ul></div></section>`)}</div></nav>`;
-    const body = html`<div data-swap="docs">${breadcrumbs([{ label: t("Docs"), url: "/docs" }, { label: heading(section) }], title(current), t)}<article class="prose"${missing && html` lang="en"`}>${notice}${content.html}
+    const body = html`<div data-swap="docs">${breadcrumbs([{ label: t("Docs"), url: "/docs" }, { label: heading(section) }], title(current), t)}<article class="prose"${missing && html` lang="en"`}>${notice}${slug === "taxonomy" ? colored(content.html) : content.html}
 <nav class="pages" aria-label="${t("Pages")}">${previous !== undefined && html`<a rel="prev" href="${docsUrl(previous.slug)}">${title(previous)}</a>`}<span></span>${next !== undefined && html`<a rel="next" href="${docsUrl(next.slug)}">${title(next)}</a>`}</nav></article></div>`;
     return { title: title(current), body, side };
   }

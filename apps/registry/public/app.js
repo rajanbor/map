@@ -83,6 +83,22 @@ const beat = async (button, ref, voted, votes) => {
   button.classList.remove("beat");
 };
 
+/** A short message under a vote button, also for screen readers. */
+const tell = (button, text) => {
+  button.dataset.note = text;
+  $("[data-status]").textContent = text;
+  clearTimeout(button.noteTimer);
+  button.noteTimer = setTimeout(() => {
+    delete button.dataset.note;
+    $("[data-status]").textContent = "";
+  }, 4000);
+};
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-vote-note]");
+  if (button) tell(button, button.dataset.voteNote);
+});
+
 const saving = new Set();
 // Listening on the document also covers results that are loaded later.
 document.addEventListener("click", async (event) => {
@@ -99,10 +115,10 @@ document.addEventListener("click", async (event) => {
     const response = await fetch(`/v1/resources/${ref}/votes`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ voted }) });
     if (response.status === 401) return void location.assign(`${prefix}/sign-in?return=${encodeURIComponent(location.pathname + location.search)}`);
     const body = await response.json();
-    button.title = response.ok ? "" : body.error.message;
     if (response.ok) own.set(ref, (state = body.data));
+    else tell(button, t("Could not save the vote. Try again."));
   } catch {
-    button.title = t("Could not save the vote. Try again.");
+    tell(button, t("Could not save the vote. Try again."));
   } finally {
     await shown;
     showVote(ref, state.voted, state.votes);

@@ -13,6 +13,16 @@ export interface CategoryCount {
   readonly count: number;
 }
 
+/** Attributes that give a category the color of its main category. Subcategories are stronger. */
+export const area = (id: string): Html => html`class="area${!id.includes("/") && " main"}" data-area="${id.split("/")[0]}"`;
+
+/** Main categories by name, each followed by its subcategories. */
+export function groupCategories(categories: readonly CategoryCount[], locale: Locale): CategoryCount[] {
+  const names = new Map(categories.map(({ id, name }) => [id, name]));
+  const main = (id: string) => names.get(id.split("/")[0]!) ?? id;
+  return [...categories].sort((a, b) => main(a.id).localeCompare(main(b.id), locale) || Number(a.id.includes("/")) - Number(b.id.includes("/")) || a.name.localeCompare(b.name, locale));
+}
+
 export interface View {
   readonly t: Translate;
   readonly account: Account | undefined;
@@ -124,7 +134,7 @@ ${locales.map((locale) => html`<link rel="alternate" hreflang="${locale}" href="
     <li><a href="/docs/trust/verification">${icon("policy")}${t("Verification")}</a></li>
     <li><a href="${REPOSITORY_URL}">${icon("github")}GitHub${icon("external")}</a></li>
   </ul></nav>
-  ${options.side ?? html`<nav class="categories" aria-label="${t("Categories")}"><ul>${view.categories.map((category) => html`<li><a href="/explore?category=${encodeURIComponent(category.id)}"${category.id === options.category && html` aria-current="page"`}>${category.name}<span class="count">${category.count}</span></a></li>`)}</ul></nav>`}
+  ${options.side ?? html`<nav class="categories" aria-label="${t("Categories")}"><ul>${view.categories.map((category) => html`<li><a ${area(category.id)} href="/explore?category=${encodeURIComponent(category.id)}"${category.id === options.category && html` aria-current="page"`}>${category.name}<span class="count">${category.count}</span></a></li>`)}</ul></nav>`}
   ${languages}
   <div class="account">${account(view)}</div>
 </div>
@@ -136,6 +146,7 @@ ${locales.map((locale) => html`<link rel="alternate" hreflang="${locale}" href="
   <div class="suggestions" id="suggestions" role="listbox" aria-label="${t("Suggestions")}" hidden></div>
   <span class="visually-hidden" role="status" data-search-status></span>
 </form>
+<span class="visually-hidden" role="status" data-status></span>
 <main id="main" class="panel" tabindex="-1">
 ${body}
 </main>

@@ -32,7 +32,7 @@
     "taxonomy": {
       "title": "Kategorie",
       "file": "docs/pl/taxonomy.md",
-      "source": "0f1d00030219"
+      "source": "e2739e78d72b"
     },
     "cli": {
       "title": "Komendy"
@@ -60,7 +60,7 @@
     "registry/hosting": {
       "title": "Uruchomienie strony",
       "file": "docs/pl/registry/hosting.md",
-      "source": "e5261e654c04"
+      "source": "63d192a49dcb"
     },
     "trust/verification": {
       "title": "Weryfikacja",

@@ -8,7 +8,7 @@ import { TRANSLATE } from "../i18n.ts";
 import { html, icon } from "../html.ts";
 import { bodyOf, renderMarkdown } from "../markdown.ts";
 import type { Listing } from "../registry.ts";
-import { REPOSITORY_URL, breadcrumbs, date, publishGuideUrl } from "./layout.ts";
+import { REPOSITORY_URL, area, breadcrumbs, date, publishGuideUrl } from "./layout.ts";
 
 export interface SearchState {
   readonly q: string;
@@ -47,15 +47,18 @@ export interface Voting {
   /** Set when votes are 👍 reactions on GitHub: the thread of each resource. */
   readonly threads?: ReadonlyMap<string, { readonly url: string }>;
   readonly signIn: boolean;
+  /** Votes are kept on this computer, to try them while developing. */
+  readonly preview?: boolean;
 }
 
 function voteButton(entry: Listing, voting: Voting, t: Translate): Value {
   const content = html`<span class="heart">${icon("heart")}</span><span class="votes"><span data-count>${entry.votes}</span></span>`;
   const thread = voting.threads?.get(entry.ref);
-  if (voting.threads !== undefined && thread === undefined) return html`<span class="vote" title="${t("Voting opens a few minutes after a resource is published")}">${content}</span>`;
+  // The button says why it cannot vote yet, instead of doing nothing.
+  if (voting.preview !== true && voting.threads !== undefined && thread === undefined) return html`<button class="vote" type="button" data-vote-note="${t("Voting opens a few minutes after a resource is published")}" aria-label="${t("Vote for {name}", { name: entry.name })}">${content}</button>`;
   // Without sign-in on this site, people can still vote on GitHub.
   if (thread !== undefined && !voting.signIn) return html`<a class="vote" href="${thread.url}" title="${t("Vote on GitHub")}" aria-label="${t("Vote for {name} on GitHub, {votes} now", { name: entry.name, votes: entry.votes })}">${content}</a>`;
-  return html`<button class="vote" type="button" data-vote="${entry.ref}" aria-pressed="${voting.voted.has(entry.ref) ? "true" : "false"}" aria-label="${t("Vote for {name}", { name: entry.name })}">${content}</button>`;
+  return html`<button class="vote" type="button" data-vote="${entry.ref}"${voting.preview === true && html` title="${t("Local preview: this vote stays on your computer")}"`} aria-pressed="${voting.voted.has(entry.ref) ? "true" : "false"}" aria-label="${t("Vote for {name}", { name: entry.name })}">${content}</button>`;
 }
 
 /** The page of a curated resource in this repository. */
@@ -63,12 +66,12 @@ const sourceOf = (type: string, id: string): string => `${REPOSITORY_URL}/tree/m
 
 export function card(entry: Listing, voting: Voting, taxonomy: Taxonomy, t: Translate): Value {
   const info = typeInfo(entry.type)!;
-  const categories = entry.categories.map((id) => resolveCategory(taxonomy, id)?.name).filter((name) => name !== undefined);
+  const category = resolveCategory(taxonomy, entry.categories[0] ?? "");
   const command = `map add ${entry.ref}@${entry.version}`;
   return html`<li class="card">
   <div class="symbol">${icon(info.type as IconName)}</div>
   <h3><a href="${resourceUrl(entry.ref)}">${entry.name}</a>${entry.verified && icon("verified", t("Verified"))}</h3>
-  <ul class="pills"><li>${t(info.type === "reference" ? "Reference" : info.label)}</li>${entry.deprecated ? html`<li class="warn">${t("Deprecated")}</li>` : categories[0] !== undefined && categories[0] !== t(info.label) && html`<li>${categories[0]}</li>`}</ul>
+  <ul class="pills"><li>${t(info.type === "reference" ? "Reference" : info.label)}</li>${entry.deprecated ? html`<li class="warn">${t("Deprecated")}</li>` : category !== undefined && category.name !== t(info.label) && html`<li ${area(category.id)}>${category.name}</li>`}</ul>
   <p>${entry.description}</p>
   ${entry.attribution.mode !== "project" && html`<p class="quiet">${byline(entry, t)}</p>`}
   <div class="tools">
@@ -279,7 +282,7 @@ ${(input.deprecation !== undefined || manifest.lifecycle.status === "deprecated"
     <dt>${t("Status")}</dt><dd><a class="bare" href="#verification">${status}</a></dd>
     <dt>${t("Version")}</dt><dd><a href="#versions">${entry.version}</a></dd>
     <dt>${t("License")}</dt><dd>${licenseName(manifest.license, t)}</dd>
-    <dt>${t("Categories")}</dt><dd>${manifest.categories.map((id) => resolveCategory(taxonomy, id)).map((category, index) => category !== undefined && html`${index > 0 && ", "}<a href="${searchUrl({ category: category.id })}">${category.name}</a>`)}</dd>
+    <dt>${t("Categories")}</dt><dd>${manifest.categories.map((id) => resolveCategory(taxonomy, id)).map((category, index) => category !== undefined && html`${index > 0 && " "}<a ${area(category.id)} href="${searchUrl({ category: category.id })}">${category.name}</a>`)}</dd>
     ${manifest.tags.length > 0 && html`<dt>${t("Tags")}</dt><dd>${manifest.tags.map((tag, index) => html`${index > 0 && ", "}<a href="${searchUrl({ tag })}">${tag}</a>`)}</dd>`}
     ${manifest.dependencies.length > 0 && html`<dt>${t("Depends on")}</dt><dd>${manifest.dependencies.map((dependency, index) => html`${index > 0 && ", "}<a href="${resourceUrl(dependency.ref)}">${dependency.ref}</a> ${dependency.range}`)}</dd>`}
     ${manifest.compatibility !== undefined && html`<dt>${t("Compatibility")}</dt><dd>${manifest.compatibility}</dd>`}

@@ -58,6 +58,11 @@ interface Context {
 }
 
 const MAX_PAGE = 100;
+/** One voter stands for whoever uses this computer. */
+function previewVoter(db: Database): number {
+  db.run("INSERT INTO accounts (id, github_id, login, created_at) VALUES (1, 1, 'preview', ?) ON CONFLICT DO NOTHING", new Date().toISOString());
+  return 1;
+}
 const countsOf = (threads: Snapshot["threads"]): Map<string, number> => new Map([...threads].map(([ref, thread]) => [ref, thread.votes]));
 
 export async function createApp(settings: Config, options: { readonly fetch?: typeof globalThis.fetch; readonly log?: (line: string) => void; readonly assets?: ReadonlyMap<string, Asset> } = {}): Promise<App> {
@@ -65,7 +70,8 @@ export async function createApp(settings: Config, options: { readonly fetch?: ty
   const config: Config = settings.submissions ? settings : { ...settings, dataDir: await mkdtemp(join(tmpdir(), "map-registry-")) };
   const fetch = options.fetch ?? globalThis.fetch;
   const log = options.log ?? ((line: string) => console.error(line));
-  const db = await Database.open(config.submissions ? join(config.dataDir, "registry.db") : ":memory:");
+  const db = await Database.open(config.submissions ? join(config.dataDir, "registry.db") : config.previewVotes ? join(settings.dataDir, "preview-votes.db") : ":memory:");
+  const previewAccount = config.previewVotes ? previewVoter(db) : undefined;
   const registry = new Registry(config, db);
   await registry.sync();
   const repository = new Repository({ fetch, log, ...(config.githubToken !== undefined ? { token: config.githubToken } : {}) });
@@ -98,9 +104,9 @@ export async function createApp(settings: Config, options: { readonly fetch?: ty
     throw new HttpError(429, "rate_limited", `Too many requests. Try again in ${wait} seconds.`);
   }
 
-  const votesOf = (account: Account | undefined): ReadonlySet<string> => (account === undefined ? new Set() : new Set(db.all("SELECT ref FROM votes WHERE account_id = ?", account.id).map((row) => String(row["ref"]))));
+  const votesOf = (account: { readonly id: number } | undefined): ReadonlySet<string> => (account === undefined ? new Set() : new Set(db.all("SELECT ref FROM votes WHERE account_id = ?", account.id).map((row) => String(row["ref"]))));
   // Pages without a database are cached for everyone, so they never show one person's votes.
-  const votingOf = ({ account, github }: Context): Voting => (config.submissions ? { voted: votesOf(account), signIn: true } : { voted: new Set(), signIn: auth.available, threads: github.threads });
+  const votingOf = ({ account, github }: Context): Voting => (config.submissions ? { voted: votesOf(account), signIn: true } : previewAccount !== undefined ? { voted: votesOf({ id: previewAccount }), signIn: true, threads: github.threads, preview: true } : { voted: new Set(), signIn: auth.available, threads: github.threads });
   const voteCount = (ref: string): number => Number(db.get("SELECT COUNT(*) AS count FROM votes WHERE ref = ?", ref)!["count"]);
 
   // --- shared lookups -------------------------------------------------------------
@@ -240,18 +246,19 @@ export async function createApp(settings: Config, options: { readonly fetch?: ty
       const [action, argument] = tail;
       if (action === "votes" && tail.length === 1) {
         if (method !== "POST") throw new HttpError(405, "method_not_allowed", "Use POST");
-        if (account === undefined) throw new HttpError(401, "sign_in_required", "Sign in to vote");
+        const voter = account?.id ?? previewAccount;
+        if (voter === undefined) throw new HttpError(401, "sign_in_required", "Sign in to vote");
         limit(context, "vote");
         const { voted } = await readJson(request);
         if (typeof voted !== "boolean") throw new HttpError(400, "invalid_parameter", "voted must be true or false");
-        if (account.githubToken !== undefined) {
+        if (account?.githubToken !== undefined) {
           const votes = await repository.vote(ref, voted, account.githubToken);
           registry.setVotes(countsOf((await repository.snapshot()).threads));
           return data(200, { ref, voted, votes });
         }
         // Setting a state rather than toggling keeps repeated requests harmless.
-        if (voted) db.run("INSERT INTO votes (account_id, ref, created_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING", account.id, ref, new Date().toISOString());
-        else db.run("DELETE FROM votes WHERE account_id = ? AND ref = ?", account.id, ref);
+        if (voted) db.run("INSERT INTO votes (account_id, ref, created_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING", voter, ref, new Date().toISOString());
+        else db.run("DELETE FROM votes WHERE account_id = ? AND ref = ?", voter, ref);
         registry.reindex();
         return data(200, { ref, voted, votes: voteCount(ref) });
       }
@@ -550,7 +557,7 @@ export async function createApp(settings: Config, options: { readonly fetch?: ty
       if (request.method === "POST") assertSameOrigin(request);
       const account = auth.account(request);
       const github = await repository.snapshot();
-      if (!config.submissions) registry.setVotes(countsOf(github.threads));
+      if (!config.submissions && !config.previewVotes) registry.setVotes(countsOf(github.threads));
       view = { ...view, account: config.submissions ? account : undefined, path: url.pathname, categories: catalogIn(view.t.locale).categories, ...(github.stars !== undefined ? { stars: github.stars } : {}) };
       const context: Context = { request, response, url, segments, client: hasher.hash(clientAddress(request)), account, view, github };
       // Without a database only these routes depend on the visitor. Shared caches may keep the rest.

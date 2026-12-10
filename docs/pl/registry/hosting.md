@@ -17,6 +17,9 @@ pnpm registry
 
 Otwórz `http://localhost:4321`. Po zmianie w `.map/` uruchom serwer ponownie.
 
+Z `MAP_DEV_LOGIN=1` w `apps/registry/.env` i bez GitHub App możesz wypróbować serduszka.
+Takie głosy zostają w pliku na Twoim komputerze i nigdy nie trafiają na GitHuba.
+
 ## Vercel
 
 1. W Vercelu wybierz **Add New > Project** i zaimportuj repozytorium z GitHuba.

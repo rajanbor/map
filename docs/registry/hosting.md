@@ -17,6 +17,9 @@ pnpm registry
 
 Open `http://localhost:4321`. Restart the server after you change `.map/`.
 
+With `MAP_DEV_LOGIN=1` in `apps/registry/.env` and no GitHub App, you can try the hearts.
+These votes stay in a file on your computer, and never reach GitHub.
+
 ## Vercel
 
 1. In Vercel, choose **Add New > Project** and import the GitHub repository.

@@ -9,12 +9,14 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
+import { parseTaxonomy } from "@missing-ai-patterns/core";
 import { loadConfig } from "../src/config.ts";
+import { area, groupCategories } from "../src/pages/layout.ts";
 import { Repository } from "../src/repository.ts";
 import type { Session } from "./helpers.ts";
 import { skill, start } from "./helpers.ts";
 
-const env = { MAP_SUBMISSIONS: "" };
+const env = { MAP_SUBMISSIONS: "", MAP_DEV_LOGIN: "" };
 const app = { ...env, GITHUB_CLIENT_ID: "client", GITHUB_CLIENT_SECRET: "secret" };
 
 /** A repository on GitHub with one vote thread, and one account that can react to it. */
@@ -133,6 +135,56 @@ describe("search engines and shared links", () => {
   });
 });
 
+describe("votes while developing", () => {
+  const preview = { ...env, MAP_DEV_LOGIN: "1" };
+
+  it("work without GitHub, survive a restart, and never leave the computer", async () => {
+    const fake = github();
+    const first = await start({ env: preview, fetch: fake.fetch });
+    const visitor = await first.session();
+    expect((await visitor.get("/")).text).toContain('data-vote="skill/code-review" title="Local preview: this vote stays on your computer" aria-pressed="false"');
+    expect((await visitor.post("/v1/resources/skill/code-review/votes", { voted: true })).json().data).toEqual({ ref: "skill/code-review", voted: true, votes: 1 });
+    const again = await (await start({ env: preview, fetch: fake.fetch, dataDir: first.dataDir })).session();
+    expect((await again.get("/r/skill/code-review")).text).toContain('aria-pressed="true"');
+    expect((await again.post("/v1/resources/skill/code-review/votes", { voted: false })).json().data.votes).toBe(0);
+    expect(fake.state.calls.filter((call) => call.url.includes("/reactions"))).toEqual([]);
+    expect((await visitor.post("/v1/resources/skill/code-review/votes", { voted: true }, { origin: "https://evil.example" })).status).toBe(403);
+  });
+
+  it("are only for a local address without GitHub sign-in", () => {
+    const on = (extra: Record<string, string>) => loadConfig({ MAP_DEV_LOGIN: "1", ...extra }).previewVotes;
+    expect(on({})).toBe(true);
+    expect(loadConfig({}).previewVotes).toBe(false);
+    expect(on({ NODE_ENV: "production", MAP_BASE_URL: "https://map.example" })).toBe(false);
+    expect(on({ HOST: "0.0.0.0" })).toBe(false);
+    expect(on({ MAP_BASE_URL: "https://map.example" })).toBe(false);
+    expect(on({ GITHUB_CLIENT_ID: "id", GITHUB_CLIENT_SECRET: "secret" })).toBe(false);
+  });
+});
+
+describe("category colors", () => {
+  const root = new URL("../../../", import.meta.url);
+  const read = (path: string) => readFile(new URL(path, root), "utf8");
+
+  it("exist and are described for every main category", async () => {
+    const main = parseTaxonomy(await read(".map/taxonomy.yaml")).categories.map(({ id }) => id).filter((id) => !id.includes("/"));
+    const style = await read("apps/registry/public/style.css");
+    for (const id of main) {
+      // Light, dark by system setting, and dark by choice.
+      expect(style.split(`--c-${id}: #`).length - 1, id).toBe(3);
+      expect(style).toContain(`[data-area="${id}"]`);
+      for (const page of ["library/docs/schemas/taxonomy.md", "docs/pl/taxonomy.md"]) expect(await read(page), page).toContain(`| \`${id}\` |`);
+    }
+  });
+
+  it("follow the main category, which comes before its subcategories", () => {
+    const entry = (id: string, name: string) => ({ id, name, count: 1 });
+    expect(groupCategories([entry("ai/agents", "Agents"), entry("security", "Security"), entry("ai", "Zed"), entry("ai/memory", "Memory")], "en").map(({ id }) => id)).toEqual(["security", "ai", "ai/agents", "ai/memory"]);
+    expect(String(area("ai"))).toBe('class="area main" data-area="ai"');
+    expect(String(area("ai/agents"))).toBe('class="area" data-area="ai"');
+  });
+});
+
 describe("votes on GitHub", () => {
   it("links to the thread when sign-in is not configured", async () => {
     const visitor = await (await start({ env, fetch: github().fetch })).session();
@@ -162,7 +214,8 @@ describe("votes on GitHub", () => {
     const visitor = await (await start({ env: app, fetch: github({ threads: false }).fetch })).session();
     await signIn(visitor);
     expect((await visitor.post("/v1/resources/skill/code-review/votes", { voted: true })).json().error.code).toBe("voting_unavailable");
-    expect((await visitor.get("/")).text).toContain('<span class="vote"');
+    // The button explains why it cannot vote yet.
+    expect((await visitor.get("/")).text).toContain('data-vote-note="Voting opens a few minutes after a resource is published"');
   });
 
   it("keeps the token secret and out of shared caches", async () => {

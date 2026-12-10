@@ -3,6 +3,30 @@
 [`.map/taxonomy.yaml`](../../.map/taxonomy.yaml) definiuje kategorie tematyczne i synonimy
 dla wyszukiwarki. Kategoria mówi, czego dotyczy zasób. Jest niezależna od typu zasobu.
 
+## Główne kategorie
+
+Każda główna kategoria ma na stronie swój kolor. Jej podkategorie mają ten sam kolor.
+Główna kategoria ma jasne, przezroczyste tło, a podkategoria mocniejsze.
+
+| Kategoria | Kolor | Co tu pasuje |
+|---|---|---|
+| `engineering` | Niebieski | Tworzenie oprogramowania: frontend, backend, aplikacje mobilne i desktopowe, systemy, architektura i testy |
+| `ai` | Fioletowy | Budowanie z modelami AI: wyszukiwanie wiedzy, pamięć, agenci, kontekst, ewaluacja, narzędzia i ich bezpieczeństwo |
+| `security` | Czerwony | Ochrona aplikacji, infrastruktury, kont i procesu wytwarzania |
+| `infrastructure` | Morski | Gdzie działa oprogramowanie: sieci, chmura, kontenery, systemy operacyjne i wirtualizacja |
+| `data` | Zielony | Przechowywanie, przetwarzanie i analiza danych |
+| `automation` | Pomarańczowy | Praca bez udziału człowieka: procesy, CI/CD i integracje |
+| `research` | Oliwkowy | Szukanie, sprawdzanie i porównywanie informacji |
+| `design` | Różowy | Interfejsy, styl wizualny i systemy projektowe |
+| `business` | Złoty | Marketing, sprzedaż, produkt i praca firmy |
+| `documentation` | Szary | Pisanie i pliki: dokumentacja, artykuły, PDF i dokumenty Office |
+
+Wybierz najdokładniejszą podkategorię. Głównej kategorii użyj tylko wtedy, gdy żadna
+podkategoria nie pasuje. Zasób o zabezpieczaniu systemu AI należy do `ai/security`, a użycie
+AI do zabezpieczania innego oprogramowania do `security`.
+
+## Pola
+
 Kontrakt dla maszyn: [`taxonomy.schema.json`](../../library/schemas/taxonomy.schema.json).
 
 | Pole | Wymagane | Znaczenie |
@@ -31,7 +55,8 @@ categories:
 Aby dodać kategorię, dodaj wpis. Aby zmienić nazwę lub połączyć kategorie, zostaw stary wpis
 i ustaw `replacedBy`. Nie usuwaj identyfikatora używanego przez opublikowaną wersję, bo
 wydań nie można edytować. Program odrzuca też powtórzone identyfikatory, brak kategorii
-nadrzędnej i wspólne aliasy.
+nadrzędnej i wspólne aliasy. Nowa główna kategoria potrzebuje też koloru w
+`apps/registry/public/style.css` i wiersza w tabeli powyżej.
 
 ## Zgodność
 

@@ -94,6 +94,7 @@ export const pl: Dictionary = {
     "Copy the install command of {name}": "Kopiuj komendę instalacji: {name}",
     "Source on GitHub": "Źródło na GitHubie",
     "Source of {name} on GitHub": "Źródło na GitHubie: {name}",
+    "Local preview: this vote stays on your computer": "Podgląd lokalny: ten głos zostaje na Twoim komputerze",
     "Voting opens a few minutes after a resource is published": "Głosowanie rusza kilka minut po publikacji zasobu",
     "Vote on GitHub": "Zagłosuj na GitHubie",
     "Vote for {name} on GitHub, {votes} now": "Zagłosuj na GitHubie: {name}, głosów: {votes}",

@@ -10,6 +10,7 @@ import type { SearchProvider, Taxonomy } from "@missing-ai-patterns/core";
 import { createSearch } from "@missing-ai-patterns/core";
 import type { Locale } from "./i18n.ts";
 import type { CategoryCount } from "./pages/layout.ts";
+import { groupCategories } from "./pages/layout.ts";
 import type { Listing, Registry } from "./registry.ts";
 
 export interface TranslationIndex {
@@ -48,7 +49,7 @@ export function translateCatalog(registry: Registry, index: TranslationIndex | u
   return {
     taxonomy: translated,
     listings: entries,
-    categories: categories.map((category) => ({ ...category, name: name(category.id, category.name) })).sort((a, b) => a.name.localeCompare(b.name, locale)),
+    categories: groupCategories(categories.map((category) => ({ ...category, name: name(category.id, category.name) })), locale),
     search: createSearch(entries, translated),
     describe,
   };

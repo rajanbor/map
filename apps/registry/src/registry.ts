@@ -8,6 +8,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { IndexedRelease, LoadedRelease, RegistryReader, Release, Revocation, SearchDocument, SearchProvider, Taxonomy, VerificationRecord } from "@missing-ai-patterns/core";
 import { activeCategories, createRegistryReader, createSearch, downloadLinkFile, isWithin, linkPage, patternCatalog, readCurated, resolveCategory, searchDocument, withoutChecks } from "@missing-ai-patterns/core";
+import { groupCategories } from "./pages/layout.ts";
 import type { Config } from "./config.ts";
 import type { Database } from "./db.ts";
 import { ReleaseStore } from "./releases.ts";
@@ -93,10 +94,10 @@ export class Registry {
     }));
     this.listings = [...this.all.values()].filter((listing) => !this.reader.isRevoked(listing.ref, listing.version));
     this.provider = createSearch(this.listings, this.taxonomy);
-    this.categories = activeCategories(this.taxonomy)
+    const counts = activeCategories(this.taxonomy)
       .map(({ id, name }) => ({ id, name, count: this.listings.filter((listing) => listing.categories.some((category) => isWithin(resolveCategory(this.taxonomy, category)?.id ?? category, id))).length }))
-      .filter(({ count }) => count > 0)
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .filter(({ count }) => count > 0);
+    this.categories = groupCategories(counts, "en");
   }
 
   /** Cheap when nothing changed. */

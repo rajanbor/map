@@ -19,6 +19,11 @@ export interface Config {
    */
   readonly submissions: boolean;
   readonly devLogin: boolean;
+  /**
+   * Keep votes on this computer, so that the hearts can be tried while developing without a
+   * GitHub App. Only on a local address, and these votes never reach GitHub.
+   */
+  readonly previewVotes: boolean;
   readonly github?: { readonly clientId: string; readonly clientSecret: string };
   readonly githubToken?: string;
   readonly moderators: ReadonlySet<number>;
@@ -53,6 +58,8 @@ export function loadConfig(env: Env): Config {
   const clientSecret = value("GITHUB_CLIENT_SECRET");
   if ((clientId === undefined) !== (clientSecret === undefined)) throw new Error("set both GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET, or neither");
 
+  const previewVotes = !submissions && value("MAP_DEV_LOGIN") === "1" && clientId === undefined && !production && LOOPBACK.has(host) && LOOPBACK.has(baseUrl.hostname);
+
   const moderators = new Set(submissions ? list(value("MAP_MODERATORS")).map(Number) : []);
   if ([...moderators].some((id) => !Number.isSafeInteger(id) || id < 1)) throw new Error("MAP_MODERATORS must be numeric GitHub account ids");
 
@@ -72,6 +79,7 @@ export function loadConfig(env: Env): Config {
     contentRoot: resolve(value("MAP_CONTENT_ROOT") ?? REPOSITORY_ROOT),
     submissions,
     devLogin,
+    previewVotes,
     ...(clientId !== undefined && clientSecret !== undefined ? { github: { clientId, clientSecret } } : {}),
     ...(githubToken !== undefined ? { githubToken } : {}),
     moderators,

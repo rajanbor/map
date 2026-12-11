@@ -43,7 +43,8 @@ export async function adoptCatalogPattern(ctx: CommandContext, id: string): Prom
 
   const targetDir = join(mapDir, "patterns", entry.id);
   const force = ctx.flags["force"] === true;
-  await services.storage.ensureDir(targetDir);
+  const dryRun = ctx.flags["dryRun"] === true;
+  if (!dryRun) await services.storage.ensureDir(targetDir);
 
   const files: ReadonlyArray<readonly [string, string]> = [
     ...Object.entries(entry.files),
@@ -52,17 +53,22 @@ export async function adoptCatalogPattern(ctx: CommandContext, id: string): Prom
 
   let created = 0;
   for (const [name, contents] of files) {
-    const written = await services.storage.writeFile(join(targetDir, name), contents, {
-      overwrite: force,
-    });
+    const path = join(targetDir, name);
+    const written = dryRun
+      ? force || !(await services.storage.exists(path))
+      : await services.storage.writeFile(path, contents, { overwrite: force });
     if (written) {
       created += 1;
-      reporter.info(`created ${MAP_DIR}/patterns/${entry.id}/${name}`);
+      reporter.info(`${dryRun ? "would create" : "created"} ${MAP_DIR}/patterns/${entry.id}/${name}`);
     } else {
-      reporter.warn(`skipped ${MAP_DIR}/patterns/${entry.id}/${name} (exists; use --force)`);
+      reporter.warn(`${dryRun ? "would skip" : "skipped"} ${MAP_DIR}/patterns/${entry.id}/${name} (exists; use --force)`);
     }
   }
 
+  if (dryRun) {
+    reporter.success(`Would add '${entry.name}' (${created} file(s)). Nothing was written.`);
+    return OK;
+  }
   reporter.success(`Added '${entry.name}' (${created} file(s)).`);
   reporter.info("Paste prompt.md into your coding agent; verify with acceptance.md.");
   return OK;
@@ -95,6 +101,6 @@ async function suggest(ctx: CommandContext, query: string): Promise<void> {
       `Did you mean: ${matches.slice(0, 5).map((m) => m.id).join(", ")}?`,
     );
   } else {
-    ctx.reporter.info("Browse ids with 'map patterns'.");
+    ctx.reporter.info("Browse ids with 'map patterns', or run 'map update' to get the latest list.");
   }
 }

@@ -526,7 +526,8 @@ map explain <ref> [options]
 | Variable | Effect |
 |---|---|
 | `MAP_REGISTRY` | Registry file to read, or the URL that `map update` downloads |
-| `MAP_REGISTRY_API` | Registry server for `add`, `diff`, and `publish` |
+| `MAP_REGISTRY_URL` | Default address for `map update`, instead of `https://map.boringcode.com/registry.json` |
+| `MAP_REGISTRY_API` | Registry server for `publish`, and for `add` and `diff` instead of the one the index came from |
 | `MAP_TRUSTED_KEYS` | Signing keys to trust, separated by commas |
 | `MAP_OFFLINE` | `1` prevents all network use |
 | `MAP_HOME` | Cache directory. The default is `~/.map`. |

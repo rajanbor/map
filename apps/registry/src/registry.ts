@@ -46,16 +46,18 @@ export class Registry {
   private provider!: SearchProvider<Listing>;
   /** Votes that are counted elsewhere. Replaces the votes in the database. */
   private external: ReadonlyMap<string, number> | undefined;
+  private readonly executables: ReadonlySet<string> | undefined;
 
-  constructor(config: Config, db: Database) {
+  constructor(config: Config, db: Database, executables?: ReadonlySet<string>) {
     this.config = config;
+    this.executables = executables;
     this.db = db;
     this.store = new ReleaseStore(join(config.dataDir, "releases"));
   }
 
   /** Publish new curated versions from `.map/`, then rebuild the index. Idempotent. */
   async sync(): Promise<{ readonly created: number }> {
-    const curated = await readCurated(join(this.config.contentRoot, ".map"));
+    const curated = await readCurated(join(this.config.contentRoot, ".map"), this.executables);
     this.taxonomy = curated.taxonomy;
     this.linked = curated.linked;
     this.curatedRefs = new Set([...curated.releases, ...curated.linked].map((release) => release.ref));

@@ -233,7 +233,7 @@ describe("registry server", () => {
   it("downloads releases the registry does not embed, and rejects substituted content", async () => {
     const target = release("workflow/ship", "1.0.0");
     const { files: _files, ...entry } = target;
-    const { run } = await project({ releases: [entry] });
+    const { run } = await project({ source: { repository: "https://github.com/acme/map", version: "1" }, releases: [entry] });
     expect((await run("add", "workflow/ship")).out).toContain("no registry server is available");
     let served: unknown = release("workflow/ship", "1.0.0", { files: { "README.md": "# substituted\n" } });
     process.env["MAP_REGISTRY_API"] = await serve(() => ({ status: 200, body: served }));
@@ -244,6 +244,24 @@ describe("registry server", () => {
     expect((await run("add", "workflow/ship")).code).toBe(0);
     process.env["MAP_REGISTRY_API"] = "http://registry.example";
     expect((await run("diff", "workflow/ship")).out).toContain("must use https");
+  });
+
+  it("downloads from the server that the index came from, unless another is set", async () => {
+    const target = release("workflow/ship", "1.0.0");
+    const { files: _files, ...entry } = target;
+    const requests: string[] = [];
+    const origin = await serve((request) => {
+      requests.push(request.url ?? "");
+      return { status: 200, body: target };
+    });
+    const { run } = await project({ source: { repository: origin, version: "1" }, releases: [entry] });
+    delete process.env["MAP_OFFLINE"];
+    process.env["MAP_REGISTRY_API"] = "http://registry.example";
+    expect((await run("add", "workflow/ship")).out).toContain("must use https");
+    expect(requests).toEqual([]);
+    delete process.env["MAP_REGISTRY_API"];
+    expect((await run("add", "workflow/ship")).code).toBe(0);
+    expect(requests).toEqual(["/v1/resources/workflow/ship/versions/1.0.0"]);
   });
 
   it("publishes only after --yes, and reports rejections", async () => {

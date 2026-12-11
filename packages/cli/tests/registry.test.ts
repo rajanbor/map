@@ -117,6 +117,8 @@ describe("registry source resolution", () => {
     );
     expect(registryUpdateUrl({ MAP_REGISTRY: "/a/file.json" })).toBe(DEFAULT_REGISTRY_URL);
     expect(registryUpdateUrl({})).toBe(DEFAULT_REGISTRY_URL);
+    // Releases on GitHub can be older than the website, and then lack most resources.
+    expect(defaultRegistryUrl({})).toBe("https://map.boringcode.com/registry.json");
   });
 
   it("lets MAP_REGISTRY_URL override the published download URL (repo-rename safe)", () => {

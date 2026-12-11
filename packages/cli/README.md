@@ -4,12 +4,16 @@ The `map` command for Missing AI Patterns. It finds, checks, and installs reusab
 resources, manages Agent Skills, and writes instruction files for coding agents from one
 `.map/` directory.
 
-Install from the MAP repository:
+```bash
+npm install -g @missing-ai-patterns/cli
+```
+
+In your project:
 
 ```bash
-git clone https://github.com/rajanbor/map.git
-cd map && ./scripts/install.sh
-map --help
+map init
+map update
+map add skill/anthropics/pdf --dry-run
 ```
 
 Documentation: [README](https://github.com/rajanbor/map#readme) ·
@@ -26,9 +30,9 @@ Documentation: [README](https://github.com/rajanbor/map#readme) ·
 | `MAP_HOME` | Per-user directory for caches (default `~/.map`). |
 | `MAP_OFFLINE=1` | Never use the network; use cached data only. |
 | `MAP_REGISTRY` | Registry file to read (or URL for `map update`). |
-| `MAP_REGISTRY_API` | Registry server for `add`, `diff`, and `publish`. |
+| `MAP_REGISTRY_API` | Registry server for `publish`, and for `add` and `diff` instead of the one the index came from. |
 | `MAP_TRUSTED_KEYS` | Signing keys to trust, separated by commas. |
-| `MAP_REGISTRY_URL` | Default download URL for `map update`. |
+| `MAP_REGISTRY_URL` | Default download URL for `map update`, instead of `https://map.boringcode.com/registry.json`. |
 
 ## Library use
 

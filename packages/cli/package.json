@@ -1,6 +1,6 @@
 {
   "name": "@missing-ai-patterns/cli",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "MAP CLI \u2014 initialize, analyze, optimize, and compile an AI engineering workspace.",
   "type": "module",
   "license": "MIT",

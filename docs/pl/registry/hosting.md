@@ -124,14 +124,14 @@ i uruchom poprzednią wersję serwera.
 
 ## Użycie z CLI
 
-Pobierz indeks, a potem użyj dowolnej komendy:
+Pobierz indeks, a potem użyj dowolnej komendy. Treść pochodzi z tego samego serwera:
 
 ```bash
 MAP_REGISTRY=http://localhost:4321/registry.json map update
 ```
 
 ```bash
-MAP_REGISTRY_API=http://localhost:4321 map add pattern/retrieval/chunking
+map add pattern/retrieval/chunking
 ```
 
 W projekcie ustaw `registry.api` i `registry.trustedKeys` w `map.config.json`. Indeks jest

@@ -19,16 +19,15 @@ import type { RegistryDocument } from "./registry.ts";
 import { parseRegistry } from "./registry.ts";
 
 /**
- * Where a fresh registry is downloaded from. The published location is a constant,
- * but it is overridable via the `MAP_REGISTRY_URL` environment variable so the
+ * Where a fresh registry is downloaded from: the public website, which is updated with
+ * every merge. The location is a constant, but it is overridable via the `MAP_REGISTRY_URL` environment variable so the
  * content repository can be renamed (or a mirror used) without a code change —
  * only this one place needs to know the URL.
  *
  * (This is distinct from `MAP_REGISTRY`, the per-invocation user override that may
  * point at a local file or a URL.)
  */
-const FALLBACK_REGISTRY_URL =
-  "https://github.com/rajanbor/map/releases/latest/download/registry.json";
+const FALLBACK_REGISTRY_URL = "https://map.boringcode.com/registry.json";
 
 /** Resolve the published registry URL, honouring the `MAP_REGISTRY_URL` override. */
 export function defaultRegistryUrl(

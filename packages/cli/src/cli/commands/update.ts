@@ -1,7 +1,7 @@
 /**
  * `map update` — refresh the local pattern registry.
  *
- * Downloads the latest registry from the map repository's releases (or from
+ * Downloads the latest registry from the MAP website (or from
  * `--registry <url>` / a `MAP_REGISTRY` URL), validates it, and writes it to
  * the user cache (`~/.map/registry.json`), which then takes precedence over the
  * snapshot bundled with the package. Reports what changed (catalog version and

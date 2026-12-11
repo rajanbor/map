@@ -18,11 +18,14 @@ export interface WorkspaceResource extends BuildResult {
 
 const IGNORED = new Set(["node_modules", "__pycache__", ".git", ".DS_Store"]);
 
-/** Every resource in the workspace, valid or not, sorted by reference. */
-export async function discoverResources(mapDir: string): Promise<WorkspaceResource[]> {
+/**
+ * Every resource in the workspace, valid or not, sorted by reference. Pass `executables`,
+ * paths relative to `.map/`, where the file system does not keep the executable bit.
+ */
+export async function discoverResources(mapDir: string, executables?: ReadonlySet<string>): Promise<WorkspaceResource[]> {
   const found: WorkspaceResource[] = [];
   for (const info of RESOURCE_TYPES) {
-    for (const dir of [info.dir, ...info.alsoReads]) await walk(mapDir, dir, info, [], found);
+    for (const dir of [info.dir, ...info.alsoReads]) await walk(mapDir, dir, info, [], found, executables);
   }
   const counts = new Map<string, number>();
   for (const entry of found) counts.set(entry.ref, (counts.get(entry.ref) ?? 0) + 1);
@@ -31,7 +34,7 @@ export async function discoverResources(mapDir: string): Promise<WorkspaceResour
     .sort((a, b) => a.ref.localeCompare(b.ref) || a.path.localeCompare(b.path));
 }
 
-async function walk(mapDir: string, base: string, info: ResourceTypeInfo, segments: string[], out: WorkspaceResource[]): Promise<void> {
+async function walk(mapDir: string, base: string, info: ResourceTypeInfo, segments: string[], out: WorkspaceResource[], executables?: ReadonlySet<string>): Promise<void> {
   const rel = [base, ...segments].join("/");
   let entries;
   try {
@@ -46,8 +49,8 @@ async function walk(mapDir: string, base: string, info: ResourceTypeInfo, segmen
       const id = [...segments, entry.name].join("/");
       const names = await readdir(join(mapDir, path));
       if (await isResourceDir(join(mapDir, path), names, info)) {
-        out.push({ ref: `${info.type}/${id}`, type: info.type, id, path, ...(await readResourceDir(join(mapDir, path), info.type, id)) });
-      } else if (segments.length === 0) await walk(mapDir, base, info, [entry.name], out);
+        out.push({ ref: `${info.type}/${id}`, type: info.type, id, path, ...(await readResourceDir(join(mapDir, path), info.type, id, executables && ((file) => executables.has(`${path}/${file}`)))) });
+      } else if (segments.length === 0) await walk(mapDir, base, info, [entry.name], out, executables);
     } else if (entry.isFile() && entry.name.endsWith(".md") && entry.name !== "README.md") {
       // A single Markdown file is a resource only when its frontmatter says so; other
       // Markdown in these directories is ordinary project documentation.
@@ -73,7 +76,7 @@ function declaredType(text: string): string | undefined {
 }
 
 /** Read and build one resource directory. */
-export async function readResourceDir(dir: string, type: string, id: string): Promise<BuildResult> {
+export async function readResourceDir(dir: string, type: string, id: string, isExecutable?: (path: string) => boolean): Promise<BuildResult> {
   const files: ResourceFile[] = [];
   const problems: string[] = [];
   let total = 0;
@@ -92,7 +95,7 @@ export async function readResourceDir(dir: string, type: string, id: string): Pr
         else if (total > LIMITS.maxTotalSize || files.length >= LIMITS.maxFiles) {
           problems.push(`the resource exceeds ${LIMITS.maxFiles} files or ${LIMITS.maxTotalSize} bytes`);
           return;
-        } else files.push({ path, content: await readFile(absolute), executable: (stat.mode & 0o111) !== 0 });
+        } else files.push({ path, content: await readFile(absolute), executable: isExecutable?.(path) ?? (stat.mode & 0o111) !== 0 });
       }
     }
   };

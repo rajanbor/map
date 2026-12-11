@@ -2,9 +2,12 @@
 
 All notable changes to MAP. The CLI workspace packages are versioned in lockstep.
 
-## Unreleased — AI Development Environment Manager
+## CLI 0.6.0
 
 ### Added
+
+- `map add`, `remove`, `diff`, `verify`, and `publish` for versioned resources of every
+  type, recorded in `.map/map.lock`, including skills that stay in their author's repository.
 
 - `map detect`: Project Profiler for languages, frameworks, infrastructure, tooling,
   and coding agents across nested workspaces, with `confirmed`/`probable` evidence
@@ -24,6 +27,10 @@ All notable changes to MAP. The CLI workspace packages are versioned in lockstep
 
 ### Changed
 
+- `map update` downloads the registry from `https://map.boringcode.com/registry.json`.
+  Before, it used the latest GitHub release. Set `MAP_REGISTRY_URL` to use another address.
+- Releases that an index does not contain are downloaded from the server that the index
+  came from. `MAP_REGISTRY_API` and `registry.api` still take precedence.
 - `map init` now profiles the project, shows the plan, offers profiles and skills
   interactively, and validates the result. `--yes` applies only safe defaults.
 - New workspaces target only the selected agents instead of all five; existing
@@ -39,6 +46,9 @@ All notable changes to MAP. The CLI workspace packages are versioned in lockstep
 
 ### Fixed
 
+- The website on Vercel listed ordinary files as scripts, because Vercel does not keep file
+  modes.
+- `map add --dry-run` wrote files when the registry had no versioned releases.
 - `map add` rejects registry entries whose id or file names could escape
   `.map/patterns/` (a tampered registry cache could previously write elsewhere).
 - `pnpm map` (running the CLI from TypeScript source) crashed on a parameter
@@ -53,6 +63,12 @@ All notable changes to MAP. The CLI workspace packages are versioned in lockstep
 - Planning and audit documents under `docs/project` and `docs/architecture`, replaced
   by `docs/architecture.md` and `docs/roadmap.md`; schema guides moved to
   `library/docs/schemas/`. History remains in Git.
+
+### Packages
+
+- `@missing-ai-patterns/cli`, `@missing-ai-patterns/registry`, and
+  `@missing-ai-patterns/score` 0.5.1 → 0.6.0
+- `@missing-ai-patterns/core` 0.6.0 (new on npm)
 
 ## Architecture-layer MVP
 

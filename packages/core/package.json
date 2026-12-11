@@ -1,6 +1,6 @@
 {
   "name": "@missing-ai-patterns/core",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "MAP core: the resource model, validation, search, verification, and installation shared by every MAP interface.",
   "type": "module",
   "license": "MIT",

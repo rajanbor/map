@@ -60,7 +60,7 @@
     "registry/hosting": {
       "title": "Uruchomienie strony",
       "file": "docs/pl/registry/hosting.md",
-      "source": "63d192a49dcb"
+      "source": "b91431a3add7"
     },
     "trust/verification": {
       "title": "Weryfikacja",

@@ -37,8 +37,14 @@ The [registry server](../../../docs/registry/hosting.md) produces the same docum
 
 ## Where it is published
 
-Every release attaches `registry.json` to the GitHub Release. Consumers should use the
-stable latest-release URL:
+The website serves the current index, which changes with every merge. The CLI uses it:
+
+```
+https://map.boringcode.com/registry.json
+```
+
+Every release also attaches `registry.json`, with file content, to the GitHub Release. The
+stable latest-release URL is:
 
 ```
 https://github.com/rajanbor/map/releases/latest/download/registry.json
@@ -127,7 +133,7 @@ resource as verified only after checking the record's signature against a truste
 
 | Consumer | How |
 |----------|-----|
-| MAP CLI | Ships a snapshot of `registry.json` bundled at build time; `map update` refreshes from the latest-release URL; `MAP_REGISTRY` (path or URL) overrides both — which is also how you develop against a local map checkout (`MAP_REGISTRY=…/map/dist/registry.json`). |
+| MAP CLI | Ships a snapshot of `registry.json` bundled at build time; `map update` refreshes from the website, and content is downloaded when it is needed; `MAP_REGISTRY` (path or URL) overrides both — which is also how you develop against a local map checkout (`MAP_REGISTRY=…/map/dist/registry.json`). |
 | Registry website | Builds its index from the same release files. |
 | MCP server | Reads the registry that the CLI has cached. |
 | Agents / scripts | Fetch the URL above; `map list --json` is a convenience view of the same data. |

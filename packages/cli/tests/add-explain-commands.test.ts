@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runCli } from "../src/cli/runner.ts";
@@ -53,6 +53,45 @@ describe("map add", () => {
       expect(await runCli(["add", "retrieval/nope-cache"], { cwd: dir, reporter: unknown })).toBe(1);
       expect(unknown.lines.join("\n")).toContain("Unknown pattern id");
     } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("map add from a registry without versioned releases", () => {
+  it("writes nothing with --dry-run", async () => {
+    const dir = await tempProject();
+    const before = process.env["MAP_REGISTRY"];
+    try {
+      await runCli(["init"], { cwd: dir, reporter: capture() });
+      const bundled = JSON.parse(await readFile(new URL("../registry-snapshot/registry.json", import.meta.url), "utf8")) as Record<string, unknown>;
+      for (const key of ["releases", "taxonomy", "verifications", "revocations"]) delete bundled[key];
+      const old = join(dir, "old-registry.json");
+      await writeFile(old, JSON.stringify(bundled));
+      process.env["MAP_REGISTRY"] = old;
+
+      const run = async (...args: string[]) => {
+        const reporter = capture();
+        return { code: await runCli(["add", ...args], { cwd: dir, reporter }), out: reporter.lines.join("\n") };
+      };
+      const target = join(dir, ".map/patterns/retrieval/chunking");
+      const dry = await run("retrieval/chunking", "--dry-run");
+      expect(dry.code).toBe(0);
+      expect(dry.out).toContain("would create .map/patterns/retrieval/chunking/prompt.md");
+      expect(dry.out).toContain("Nothing was written");
+      await expect(stat(target)).rejects.toThrow();
+
+      expect((await run("retrieval/chunking")).code).toBe(0);
+      await writeFile(join(target, "prompt.md"), "edited");
+      expect((await run("retrieval/chunking", "--dry-run")).out).toContain("would skip .map/patterns/retrieval/chunking/prompt.md");
+      expect((await run("retrieval/chunking", "--dry-run", "--force")).out).toContain("would create .map/patterns/retrieval/chunking/prompt.md");
+      expect(await readFile(join(target, "prompt.md"), "utf8")).toBe("edited");
+
+      // A linked skill is only in a newer registry, so the message says how to get it.
+      expect((await run("skill/anthropics/pdf")).out).toContain("map update");
+    } finally {
+      if (before === undefined) delete process.env["MAP_REGISTRY"];
+      else process.env["MAP_REGISTRY"] = before;
       await rm(dir, { recursive: true, force: true });
     }
   });

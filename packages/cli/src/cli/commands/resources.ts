@@ -42,7 +42,7 @@ async function find(ctx: CommandContext, inputs: readonly string[], known: reado
     const match = findRef(input, known);
     if (match === undefined) {
       const similar = where === "the registry" ? await similarRefs(ctx, input) : [];
-      throw new Error(`'${input}' is not in ${where}.${similar.length > 0 ? ` Did you mean: ${similar.join(", ")}?` : ""}`);
+      throw new Error(`'${input}' is not in ${where}.${similar.length > 0 ? ` Did you mean: ${similar.join(", ")}?` : ""}${where === "the registry" ? " Run 'map update' to get the latest list." : ""}`);
     }
     found.push(match);
   }

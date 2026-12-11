@@ -38,7 +38,7 @@ function attributionOf(author: Author | undefined): Attribution {
  * Throws when the workspace is not marked as a publisher, so that an ordinary project's
  * resources are never published by accident, and when any resource is not publishable.
  */
-export async function readCurated(mapDir: string): Promise<CuratedContent> {
+export async function readCurated(mapDir: string, executables?: ReadonlySet<string>): Promise<CuratedContent> {
   const config: unknown = JSON.parse(await readFile(join(mapDir, "map.config.json"), "utf8"));
   const registry = isRecord(config) ? config["registry"] : undefined;
   if (!isRecord(registry) || registry["role"] !== "publisher") {
@@ -47,7 +47,7 @@ export async function readCurated(mapDir: string): Promise<CuratedContent> {
   const taxonomy = parseTaxonomy(await readFile(join(mapDir, "taxonomy.yaml"), "utf8"));
   const errors: string[] = [];
   const releases: Release[] = [];
-  for (const { ref, resource, errors: problems } of await discoverResources(mapDir)) {
+  for (const { ref, resource, errors: problems } of await discoverResources(mapDir, executables)) {
     if (resource === undefined || problems.length > 0) {
       errors.push(...problems.map((problem) => `${ref}: ${problem}`));
       continue;

@@ -1,7 +1,7 @@
 /** The default mode: GitHub holds the content and the votes. Also covers the Vercel build. */
 
 import { execFile } from "node:child_process";
-import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
+import { chmod, cp, lstat, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import type { AddressInfo } from "node:net";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -272,6 +272,8 @@ describe("Vercel build", () => {
     const deployed = await mkdtemp(join(tmpdir(), "map-function-"));
     await cp(join(output, "functions/server.func"), deployed, { recursive: true });
     await rm(output, { recursive: true });
+    // Vercel does not keep file modes: there, every file is executable.
+    for (const path of await readdir(deployed, { recursive: true })) if ((await lstat(join(deployed, path))).isFile()) await chmod(join(deployed, path), 0o755);
     Object.assign(process.env, { VERCEL_ENV: "production", VERCEL_PROJECT_PRODUCTION_URL: "map.example" });
     const real = globalThis.fetch;
     // The site must also start when GitHub does not answer.
@@ -288,6 +290,9 @@ describe("Vercel build", () => {
       expect((await get("/docs/contributing")).status).toBe(200);
       expect((await get("/pl/docs/getting-started")).text).toContain("Pierwsze kroki</h1>");
       expect(JSON.parse((await get("/registry.json")).text).patterns.length).toBeGreaterThan(0);
+      const release = await get("/v1/resources/pattern/retrieval/chunking/versions/1.0.0");
+      expect(release.text).toContain("README.md");
+      expect(release.text).not.toContain('"executable"');
       expect((await get("/nothing")).status).toBe(404);
       const search = await get("/v1/search?q=chunking");
       expect(JSON.parse(search.text).data[0].url).toBe("https://map.example/r/pattern/retrieval/chunking");

@@ -5,7 +5,7 @@
  * Usage: node scripts/build-vercel.ts [output directory]
  */
 
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -46,6 +46,13 @@ await cp(join(ROOT, "docs/pl"), join(server, "content/docs/pl"), { recursive: tr
 for (const file of files) await write(join(server, "content", file), await readFile(join(ROOT, file)));
 const generated = new Set([".map/cache", ".map/reports"]);
 await cp(join(ROOT, ".map"), join(server, "content/.map"), { recursive: true, filter: (source) => !generated.has(relative(ROOT, source)) });
+const contentMap = join(server, "content/.map");
+const executables: string[] = [];
+for (const path of (await readdir(contentMap, { recursive: true })).sort()) {
+  const stat = await lstat(join(contentMap, path));
+  if (stat.isFile() && (stat.mode & 0o111) !== 0) executables.push(path);
+}
+await write(join(server, "content/executables.json"), json(executables));
 
 for (const [name, asset] of await loadAssets()) await write(join(output, "static/assets", name), asset.body);
 await write(join(output, "config.json"), json({

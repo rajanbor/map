@@ -65,14 +65,14 @@ function previewVoter(db: Database): number {
 }
 const countsOf = (threads: Snapshot["threads"]): Map<string, number> => new Map([...threads].map(([ref, thread]) => [ref, thread.votes]));
 
-export async function createApp(settings: Config, options: { readonly fetch?: typeof globalThis.fetch; readonly log?: (line: string) => void; readonly assets?: ReadonlyMap<string, Asset> } = {}): Promise<App> {
+export async function createApp(settings: Config, options: { readonly fetch?: typeof globalThis.fetch; readonly log?: (line: string) => void; readonly assets?: ReadonlyMap<string, Asset>; /** Where file modes are lost: the executable files in `.map/`. */ readonly executables?: ReadonlySet<string> } = {}): Promise<App> {
   // Without submissions nothing has to be kept, and earlier local data must not appear.
   const config: Config = settings.submissions ? settings : { ...settings, dataDir: await mkdtemp(join(tmpdir(), "map-registry-")) };
   const fetch = options.fetch ?? globalThis.fetch;
   const log = options.log ?? ((line: string) => console.error(line));
   const db = await Database.open(config.submissions ? join(config.dataDir, "registry.db") : config.previewVotes ? join(settings.dataDir, "preview-votes.db") : ":memory:");
   const previewAccount = config.previewVotes ? previewVoter(db) : undefined;
-  const registry = new Registry(config, db);
+  const registry = new Registry(config, db, options.executables);
   await registry.sync();
   const repository = new Repository({ fetch, log, ...(config.githubToken !== undefined ? { token: config.githubToken } : {}) });
   const auth = new Auth(config, db, fetch);

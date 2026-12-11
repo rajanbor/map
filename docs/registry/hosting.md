@@ -124,14 +124,14 @@ the server, replace `registry.db` with that file, remove `registry.db-wal` and
 
 ## Use it from the CLI
 
-Download the index, and then use any command:
+Download the index, and then use any command. Content comes from the same server:
 
 ```bash
 MAP_REGISTRY=http://localhost:4321/registry.json map update
 ```
 
 ```bash
-MAP_REGISTRY_API=http://localhost:4321 map add pattern/retrieval/chunking
+map add pattern/retrieval/chunking
 ```
 
 In a project, set `registry.api` and `registry.trustedKeys` in `map.config.json`. The index

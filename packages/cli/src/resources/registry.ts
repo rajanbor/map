@@ -25,7 +25,7 @@ export async function openRegistry(services: Services, root: string, env: Env = 
   if (bad !== undefined) throw new Error(`MAP_TRUSTED_KEYS contains an invalid key '${bad}'; expected ed25519:<43 characters>`);
 
   const document = services.catalog instanceof RegistryPatternCatalog ? await services.catalog.registry() : undefined;
-  const api = env["MAP_REGISTRY_API"] ?? config?.registry.api;
+  const api = env["MAP_REGISTRY_API"] ?? config?.registry.api ?? serverOf(document?.source.repository);
   return {
     name: document?.source.repository ?? "unknown",
     reader: createRegistryReader(parseRegistryIndex(document), {
@@ -34,6 +34,17 @@ export async function openRegistry(services: Services, root: string, env: Env = 
       ...(api !== undefined && api !== "" ? { fetchRelease: (ref, version) => downloadRelease(api, ref, version, env) } : {}),
     }),
   };
+}
+
+/**
+ * The server that an index came from. A registry server leaves file content out of its index
+ * and names its own address, without a path, as the source. An index built from a
+ * repository names the repository, and has the content.
+ */
+function serverOf(source: string | undefined): string | undefined {
+  if (source === undefined || !URL.canParse(source)) return undefined;
+  const { origin, href } = new URL(source);
+  return href === `${origin}/` ? origin : undefined;
 }
 
 const MAX_RELEASE_BYTES = 16 * 1024 * 1024;
